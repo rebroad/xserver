@@ -60,6 +60,7 @@
 #include "edid.h"
 #include "xf86i2c.h"
 #include "xf86Crtc.h"
+#include "xf86RandR12.h"
 #include "miscstruct.h"
 #include "dixstruct.h"
 #include "xf86xv.h"
@@ -2230,6 +2231,10 @@ ScreenInit(ScreenPtr pScreen, int argc, char **argv)
 
     if (!xf86CrtcScreenInit(pScreen))
         return FALSE;
+
+    /* Create RandR output for virtual XR connector AFTER xf86CrtcScreenInit
+     * has initialized RandR and processed all real outputs */
+    drmmode_xr_virtual_output_post_screen_init(pScrn);
 
     if (!drmmode_setup_colormap(pScreen, pScrn))
         return FALSE;
