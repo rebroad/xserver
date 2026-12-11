@@ -70,6 +70,7 @@ if cc.get_id() == 'gcc' or cc.get_id() == 'clang'
         '-Woverride-init',
         '-Wvla',
         '-Wincompatible-pointer-types',
+        '-Werror',
     ]
 else
     test_wflags = []
