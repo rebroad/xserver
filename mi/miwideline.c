@@ -279,7 +279,7 @@ QuickSortSpansX(DDXPointRec points[], int widths[], int numSpans)
 {							    \
     DDXPointRec 	tpt;				    \
     int    		tw;				    \
-							    \
+                                \
     tpt = points[a]; points[a] = points[b]; points[b] = tpt;    \
     tw = widths[a]; widths[a] = widths[b]; widths[b] = tw;  \
 }
@@ -1166,24 +1166,24 @@ miLineArcI(DrawablePtr pDraw,
 #define CLIPSTEPEDGE(edgey,edge,edgeleft) \
     if (ybase == edgey) \
     { \
-	if (edgeleft) \
-	{ \
-	    if (edge->x > xcl) \
-		xcl = edge->x; \
-	} \
-	else \
-	{ \
-	    if (edge->x < xcr) \
-		xcr = edge->x; \
-	} \
-	edgey++; \
-	edge->x += edge->stepx; \
-	edge->e += edge->dx; \
-	if (edge->e > 0) \
-	{ \
-	    edge->x += edge->signdx; \
-	    edge->e -= edge->dy; \
-	} \
+    if (edgeleft) \
+    { \
+        if (edge->x > xcl) \
+        xcl = edge->x; \
+    } \
+    else \
+    { \
+        if (edge->x < xcr) \
+        xcr = edge->x; \
+    } \
+    edgey++; \
+    edge->x += edge->stepx; \
+    edge->e += edge->dx; \
+    if (edge->e > 0) \
+    { \
+        edge->x += edge->signdx; \
+        edge->e -= edge->dy; \
+    } \
     }
 
 static int

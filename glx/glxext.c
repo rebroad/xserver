@@ -111,7 +111,7 @@ DrawableGone(__GLXdrawable * glxPriv, XID xid)
     for (c = glxAllContexts; c; c = next) {
         next = c->next;
         if (c->currentClient &&
-		(c->drawPriv == glxPriv || c->readPriv == glxPriv)) {
+        (c->drawPriv == glxPriv || c->readPriv == glxPriv)) {
             /* flush the context */
             glFlush();
             /* just force a re-bind the next time through */
@@ -139,7 +139,7 @@ __glXAddContext(__GLXcontext * cx)
     /* Register this context as a resource.
      */
     if (!AddResource(cx->id, __glXContextRes, (void *)cx)) {
-	return FALSE;
+    return FALSE;
     }
 
     cx->next = glxAllContexts;

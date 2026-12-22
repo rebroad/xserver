@@ -584,10 +584,10 @@ DeletePassiveGrabFromList(GrabPtr pMinuendGrab)
     unsigned int any_key;
 
 #define UPDATE(mask,exact) \
-	if (!(details[nups] = DeleteDetailFromMask(mask, exact))) \
-	  ok = FALSE; \
-	else \
-	  updates[nups++] = &(mask)
+    if (!(details[nups] = DeleteDetailFromMask(mask, exact))) \
+      ok = FALSE; \
+    else \
+      updates[nups++] = &(mask)
 
     i = 0;
     for (grab = wPassiveGrabs(pMinuendGrab->window); grab; grab = grab->next)

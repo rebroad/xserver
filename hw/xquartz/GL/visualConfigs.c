@@ -101,13 +101,13 @@ __GLXconfig *__glXAquaCreateVisualConfigs(int *numConfigsPtr, int screenNumber) 
             continue;
 
         numConfigs += (conf->stereo ? 2 : 1)
-	    * (conf->aux_buffers ? 2 : 1)
-	    * conf->buffers
-	    * ((conf->total_stencil_bit_depths > 0) ? conf->total_stencil_bit_depths : 1)
-	    * conf->total_color_buffers
-	    * ((conf->total_accum_buffers > 0) ? conf->total_accum_buffers : 1)
-	    * conf->total_depth_buffer_depths
-	    * (conf->multisample_buffers + 1);
+        * (conf->aux_buffers ? 2 : 1)
+        * conf->buffers
+        * ((conf->total_stencil_bit_depths > 0) ? conf->total_stencil_bit_depths : 1)
+        * conf->total_color_buffers
+        * ((conf->total_accum_buffers > 0) ? conf->total_accum_buffers : 1)
+        * conf->total_depth_buffer_depths
+        * (conf->multisample_buffers + 1);
     }
 
     if(numConfigsPtr)

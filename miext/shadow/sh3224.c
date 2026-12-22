@@ -32,13 +32,13 @@
 #if BITMAP_BIT_ORDER == MSBFirst
 #define Get24(a)    ((Get8(a) << 16) | (Get8((a)+1) << 8) | Get8((a)+2))
 #define Put24(a,p)  ((WRITE((a+0), (CARD8) ((p) >> 16))), \
-		     (WRITE((a+1), (CARD8) ((p) >> 8))), \
-		     (WRITE((a+2), (CARD8) (p))))
+             (WRITE((a+1), (CARD8) ((p) >> 8))), \
+             (WRITE((a+2), (CARD8) (p))))
 #else
 #define Get24(a)    (Get8(a) | (Get8((a)+1) << 8) | (Get8((a)+2)<<16))
 #define Put24(a,p)  ((WRITE((a+0), (CARD8) (p))), \
-		     (WRITE((a+1), (CARD8) ((p) >> 8))), \
-		     (WRITE((a+2), (CARD8) ((p) >> 16))))
+             (WRITE((a+1), (CARD8) ((p) >> 8))), \
+             (WRITE((a+2), (CARD8) ((p) >> 16))))
 #endif
 
 static void
@@ -56,44 +56,44 @@ sh24_32BltLine(CARD8 *srcLine,
     w = width;
 
     while (((long)dst & 3) && w) {
-	w--;
-	pixel = READ(src++);
-	Put24(dst, pixel);
-	dst += 3;
+    w--;
+    pixel = READ(src++);
+    Put24(dst, pixel);
+    dst += 3;
     }
     /* Do four aligned pixels at a time */
     while (w >= 4) {
-	CARD32 s0, s1;
+    CARD32 s0, s1;
 
-	s0 = READ(src++);
-	s1 = READ(src++);
+    s0 = READ(src++);
+    s1 = READ(src++);
 #if BITMAP_BIT_ORDER == LSBFirst
-	WRITE((CARD32 *) dst, (s0 & 0xffffff) | (s1 << 24));
+    WRITE((CARD32 *) dst, (s0 & 0xffffff) | (s1 << 24));
 #else
-	WRITE((CARD32 *) dst, (s0 << 8) | ((s1 & 0xffffff) >> 16));
+    WRITE((CARD32 *) dst, (s0 << 8) | ((s1 & 0xffffff) >> 16));
 #endif
-	s0 = READ(src++);
+    s0 = READ(src++);
 #if BITMAP_BIT_ORDER == LSBFirst
-	WRITE((CARD32 *) (dst + 4),
-	      ((s1 & 0xffffff) >> 8) | (s0 << 16));
+    WRITE((CARD32 *) (dst + 4),
+          ((s1 & 0xffffff) >> 8) | (s0 << 16));
 #else
-	WRITE((CARD32 *) (dst + 4),
-	      (s1 << 16) | ((s0 & 0xffffff) >> 8));
+    WRITE((CARD32 *) (dst + 4),
+          (s1 << 16) | ((s0 & 0xffffff) >> 8));
 #endif
-	s1 = READ(src++);
+    s1 = READ(src++);
 #if BITMAP_BIT_ORDER == LSBFirst
-	WRITE((CARD32 *) (dst + 8),
-	      ((s0 & 0xffffff) >> 16) | (s1 << 8));
+    WRITE((CARD32 *) (dst + 8),
+          ((s0 & 0xffffff) >> 16) | (s1 << 8));
 #else
-	WRITE((CARD32 *) (dst + 8), (s0 << 24) | (s1 & 0xffffff));
+    WRITE((CARD32 *) (dst + 8), (s0 << 24) | (s1 & 0xffffff));
 #endif
-	dst += 12;
-	w -= 4;
+    dst += 12;
+    w -= 4;
     }
     while (w--) {
-	pixel = READ(src++);
-	Put24(dst, pixel);
-	dst += 3;
+    pixel = READ(src++);
+    Put24(dst, pixel);
+    dst += 3;
     }
 }
 
@@ -117,7 +117,7 @@ shadowUpdate32to24(ScreenPtr pScreen, shadowBufPtr pBuf)
 
     /* just get the initial window base + stride */
     winBase = (*pBuf->window)(pScreen, 0, 0, SHADOW_WINDOW_WRITE,
-			      &winSize, pBuf->closure);
+                  &winSize, pBuf->closure);
 
     while (nbox--) {
         x = pbox->x1;
@@ -125,12 +125,12 @@ shadowUpdate32to24(ScreenPtr pScreen, shadowBufPtr pBuf)
         w = pbox->x2 - pbox->x1;
         h = pbox->y2 - pbox->y1;
 
-	winLine = winBase + y * winSize + (x * 3);
+    winLine = winBase + y * winSize + (x * 3);
         shaLine = shaBase + y * shaStride + ((x * shaBpp) >> FB_SHIFT);
 
         while (h--) {
-	    sh24_32BltLine((CARD8 *)shaLine, (CARD8 *)winLine, w);
-	    winLine += winSize;
+        sh24_32BltLine((CARD8 *)shaLine, (CARD8 *)winLine, w);
+        winLine += winSize;
             shaLine += shaStride;
         }
         pbox++;

@@ -330,7 +330,7 @@ dixCloseRegistry(void)
 {
 #ifdef X_REGISTRY_REQUEST
     if (fh) {
-	fclose(fh);
+    fclose(fh);
         fh = NULL;
     }
 #endif

@@ -121,13 +121,13 @@ winMessageBoxF(const char *pszError, UINT uType, ...)
     }
 
 #define MESSAGEBOXF \
-	"%s\n" \
-	"Vendor: %s\n" \
-	"Release: %d.%d.%d.%d\n" \
-	"Contact: %s\n" \
-	"%s\n\n" \
-	"XWin was started with the following command-line:\n\n" \
-	"%s\n"
+    "%s\n" \
+    "Vendor: %s\n" \
+    "Release: %d.%d.%d.%d\n" \
+    "Contact: %s\n" \
+    "%s\n\n" \
+    "XWin was started with the following command-line:\n\n" \
+    "%s\n"
 
     size = asprintf(&pszMsgBox, MESSAGEBOXF,
                     pszErrorF, XVENDORNAME,

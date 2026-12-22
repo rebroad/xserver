@@ -108,13 +108,13 @@ static ConnectionOutputPtr FreeOutputs = (ConnectionOutputPtr) NULL;
 static OsCommPtr AvailableInput = (OsCommPtr) NULL;
 
 #define get_req_len(req,cli) ((cli)->swapped ? \
-			      bswap_16((req)->length) : (req)->length)
+                  bswap_16((req)->length) : (req)->length)
 
 #include <X11/extensions/bigreqsproto.h>
 
 #define get_big_req_len(req,cli) ((cli)->swapped ? \
-				  bswap_32(((xBigReq *)(req))->length) : \
-				  ((xBigReq *)(req))->length)
+                  bswap_32(((xBigReq *)(req))->length) : \
+                  ((xBigReq *)(req))->length)
 
 #define BUFSIZE 16384
 #define BUFWATERMARK 32768
@@ -835,7 +835,7 @@ FlushClient(ClientPtr who, OsCommPtr oc, const void *__extraBuf, int extraCount)
     long todo;
 
     if (!oco)
-	return 0;
+    return 0;
     written = 0;
     padsize = padding_for_int32(extraCount);
     notWritten = oco->count + extraCount + padsize;
@@ -866,18 +866,18 @@ FlushClient(ClientPtr who, OsCommPtr oc, const void *__extraBuf, int extraCount)
          * writing 0 iovecs.
          */
 #define InsertIOV(pointer, length) \
-	len = (length) - before; \
-	if (len > remain) \
-	    len = remain; \
-	if (len <= 0) { \
-	    before = (-len); \
-	} else { \
-	    iov[i].iov_len = len; \
-	    iov[i].iov_base = (pointer) + before;	\
-	    i++; \
-	    remain -= len; \
-	    before = 0; \
-	}
+    len = (length) - before; \
+    if (len > remain) \
+        len = remain; \
+    if (len <= 0) { \
+        before = (-len); \
+    } else { \
+        iov[i].iov_len = len; \
+        iov[i].iov_base = (pointer) + before;	\
+        i++; \
+        remain -= len; \
+        before = 0; \
+    }
 
         InsertIOV((char *) oco->buf, oco->count)
             InsertIOV((char *) extraBuf, extraCount)

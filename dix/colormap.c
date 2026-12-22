@@ -177,7 +177,7 @@ static void FindColorInRootCmap(ColormapPtr /* pmap */ ,
 #define NUMBLUE(vis) ((vis->blueMask >> vis->offsetBlue) + 1)
 #if COMPOSITE
 #define ALPHAMASK(vis)	((vis)->nplanes < 32 ? 0 : \
-			 (CARD32) ~((vis)->redMask|(vis)->greenMask|(vis)->blueMask))
+             (CARD32) ~((vis)->redMask|(vis)->greenMask|(vis)->blueMask))
 #else
 #define ALPHAMASK(vis)	0
 #endif
@@ -208,11 +208,11 @@ static void FindColorInRootCmap(ColormapPtr /* pmap */ ,
  * 01010 and we're done (easy as 1, 2, 3)
  */
 #define GetNextBitsOrBreak(bits, mask, base)	\
-	    if((bits) == (mask)) 		\
-		break;		 		\
-	    (bits) += (base);		 	\
-	    while((bits) & ~(mask))		\
-		(bits) += ((bits) & ~(mask));
+        if((bits) == (mask)) 		\
+        break;		 		\
+        (bits) += (base);		 	\
+        while((bits) & ~(mask))		\
+        (bits) += ((bits) & ~(mask));
 /* ID of server as client */
 #define SERVER_ID	0
 
@@ -1210,13 +1210,13 @@ typedef struct _bignum {
 } BigNumRec, *BigNumPtr;
 
 #define BigNumGreater(x,y) (((x)->upper > (y)->upper) ||\
-			    ((x)->upper == (y)->upper && (x)->lower > (y)->lower))
+                ((x)->upper == (y)->upper && (x)->lower > (y)->lower))
 
 #define UnsignedToBigNum(u,r)	(((r)->upper = UPPERPART(u)), \
-				 ((r)->lower = LOWERPART(u)))
+                 ((r)->lower = LOWERPART(u)))
 
 #define MaxBigNum(r)		(((r)->upper = BIGNUMUPPER-1), \
-				 ((r)->lower = BIGNUMLOWER-1))
+                 ((r)->lower = BIGNUMLOWER-1))
 
 static void
 BigNumAdd(BigNumPtr x, BigNumPtr y, BigNumPtr r)

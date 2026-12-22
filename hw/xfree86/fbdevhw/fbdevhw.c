@@ -879,7 +879,7 @@ RETRY:
         case EAGAIN:
             xf86DrvMsg(pScrn->scrnIndex, X_INFO,
                        "FBIOBLANK: %s\n", strerror(errno));
-	    break;
+        break;
         case EINTR:
         case ERESTART:
             goto RETRY;

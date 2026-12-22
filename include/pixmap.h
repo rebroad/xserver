@@ -88,10 +88,10 @@ typedef union _PixUnion {
     ((as) == (bs) && (SamePixUnion (a, b, as)))
 
 #define OnScreenDrawable(type) \
-	(type == DRAWABLE_WINDOW)
+    (type == DRAWABLE_WINDOW)
 
 #define WindowDrawable(type) \
-	((type == DRAWABLE_WINDOW) || (type == UNDRAWABLE_WINDOW))
+    ((type == DRAWABLE_WINDOW) || (type == UNDRAWABLE_WINDOW))
 
 extern _X_EXPORT PixmapPtr GetScratchPixmapHeader(ScreenPtr pScreen,
                                                   int width,

@@ -180,7 +180,7 @@
 #define RATIO16_9 3
 #define _VSIZE1(x,y,r) switch(RATIO(x)){ \
   case RATIO1_1: y =  ((v->version > 1 || v->revision > 2) \
-		       ? (_HSIZE1(x) * 10) / 16 : _HSIZE1(x)); break; \
+               ? (_HSIZE1(x) * 10) / 16 : _HSIZE1(x)); break; \
   case RATIO4_3: y = _HSIZE1(x) * 3 / 4; break; \
   case RATIO5_4: y = _HSIZE1(x) * 4 / 5; break; \
   case RATIO16_9: y = _HSIZE1(x) * 9 / 16; break; \
@@ -485,10 +485,10 @@ struct detailed_timings {
  * Display range limit Descriptor of EDID version1, reversion 4
  */
 typedef enum {
-	DR_DEFAULT_GTF,
-	DR_LIMITS_ONLY,
-	DR_SECONDARY_GTF,
-	DR_CVT_SUPPORTED = 4,
+    DR_DEFAULT_GTF,
+    DR_LIMITS_ONLY,
+    DR_SECONDARY_GTF,
+    DR_CVT_SUPPORTED = 4,
 } DR_timing_flags;
 
 struct monitor_ranges {

@@ -545,24 +545,24 @@ xf86pathIsSafe(const char *path)
 #define XCONFENV	"XORGCONFIG"
 
 #define BAIL_OUT		do {									\
-							free(result);				\
-							return NULL;						\
-						} while (0)
+                            free(result);				\
+                            return NULL;						\
+                        } while (0)
 
 #define CHECK_LENGTH	do {									\
-							if (l > PATH_MAX) {					\
-								BAIL_OUT;						\
-							}									\
-						} while (0)
+                            if (l > PATH_MAX) {					\
+                                BAIL_OUT;						\
+                            }									\
+                        } while (0)
 
 #define APPEND_STR(s)	do {									\
-							if (strlen(s) + l > PATH_MAX) {		\
-								BAIL_OUT;						\
-							} else {							\
-								strcpy(result + l, s);			\
-								l += strlen(s);					\
-							}									\
-						} while (0)
+                            if (strlen(s) + l > PATH_MAX) {		\
+                                BAIL_OUT;						\
+                            } else {							\
+                                strcpy(result + l, s);			\
+                                l += strlen(s);					\
+                            }									\
+                        } while (0)
 
 static char *
 DoSubstitution(const char *template, const char *cmdline, const char *projroot,
@@ -880,18 +880,18 @@ xf86initConfigFiles(void)
 
 #ifndef DEFAULT_CONF_PATH
 #define DEFAULT_CONF_PATH	"/etc/X11/%S," \
-							"%P/etc/X11/%S," \
-							"/etc/X11/%G," \
-							"%P/etc/X11/%G," \
-							"/etc/X11/%X-%M," \
-							"/etc/X11/%X," \
-							"/etc/%X," \
-							"%P/etc/X11/%X.%H," \
-							"%P/etc/X11/%X-%M," \
-							"%P/etc/X11/%X," \
-							"%P/lib/X11/%X.%H," \
-							"%P/lib/X11/%X-%M," \
-							"%P/lib/X11/%X"
+                            "%P/etc/X11/%S," \
+                            "/etc/X11/%G," \
+                            "%P/etc/X11/%G," \
+                            "/etc/X11/%X-%M," \
+                            "/etc/X11/%X," \
+                            "/etc/%X," \
+                            "%P/etc/X11/%X.%H," \
+                            "%P/etc/X11/%X-%M," \
+                            "%P/etc/X11/%X," \
+                            "%P/lib/X11/%X.%H," \
+                            "%P/lib/X11/%X-%M," \
+                            "%P/lib/X11/%X"
 #endif
 
 char *

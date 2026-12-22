@@ -320,32 +320,32 @@ BEGIN {
 
     # canonicalize filename
     if ($3 in canonicalized) {
-	c = canonicalized[$3]
+    c = canonicalized[$3]
     } else {
-	cmd = "readlink -f " $3
-	cmd | getline c
-	close(cmd)
+    cmd = "readlink -f " $3
+    cmd | getline c
+    close(cmd)
         canonicalized[$3] = c
     }
     # note that index() starts at 1; 0 means no match.
     sdk = $3 !~ /^"\// || index(c, topdir) == 1;
 
     if (sdk && $3 ~ /\.h"$/) {
-	# remove quotes
-	gsub(/"/, "", $3);
-	line = $2;
-	header = basename($3);
-	if (! headers[$3]) {
-	    printf(" \\\n  %s", $3) >> "sdksyms.dep";
-	    headers[$3] = 1;
-	}
+    # remove quotes
+    gsub(/"/, "", $3);
+    line = $2;
+    header = basename($3);
+    if (! headers[$3]) {
+        printf(" \\\n  %s", $3) >> "sdksyms.dep";
+        headers[$3] = 1;
+    }
     }
     next;
 }
 
 /^extern[ 	]/  {
     if (sdk) {
-	n = 3;
+    n = 3;
 
         # skip line numbers GCC 5 adds before __attribute__
         while ($n == "" || $0 ~ /^# [0-9]+ "/) {
@@ -353,21 +353,21 @@ BEGIN {
            n = 1;
         }
 
-	# skip attribute, if any
-	while ($n ~ /^(__attribute__|__global)/ ||
-	    # skip modifiers, if any
-	    $n ~ /^\*?(unsigned|const|volatile|struct|_X_EXPORT)$/ ||
-	    # skip pointer
-	    $n ~ /^[a-zA-Z0-9_]*\*$/) {
-	    n++;
+    # skip attribute, if any
+    while ($n ~ /^(__attribute__|__global)/ ||
+        # skip modifiers, if any
+        $n ~ /^\*?(unsigned|const|volatile|struct|_X_EXPORT)$/ ||
+        # skip pointer
+        $n ~ /^[a-zA-Z0-9_]*\*$/) {
+        n++;
             # skip line numbers GCC 5 adds after __attribute__
             while ($n == "" || $0 ~ /^# [0-9]+ "/) {
                getline;
                n = 1;
             }
         }
-	# hack: pid_t becomes __pid_t on NetBSD, same for uint32_t -> __uint32_t.
-	# GCC 5 inserts additional lines around this.
+    # hack: pid_t becomes __pid_t on NetBSD, same for uint32_t -> __uint32_t.
+    # GCC 5 inserts additional lines around this.
         if (($1 == "__pid_t" || $1 == "__uint32_t") && NF == 1) {
             getline;
             n++;
@@ -376,51 +376,51 @@ BEGIN {
                getline;
                n = 1;
             }
-	}
+    }
 
-	# type specifier may not be set, as in
-	#   extern _X_EXPORT unsigned name(...)
-	if ($n !~ /[^a-zA-Z0-9_]/)
-	    n++;
+    # type specifier may not be set, as in
+    #   extern _X_EXPORT unsigned name(...)
+    if ($n !~ /[^a-zA-Z0-9_]/)
+        n++;
 
-	# go back if we are at the parameter list already
-	if ($n ~ /^[(]([^*].*)?$/)
-	    n--;
+    # go back if we are at the parameter list already
+    if ($n ~ /^[(]([^*].*)?$/)
+        n--;
 
-	# match
-	#    extern _X_EXPORT type (* name[])(...)
-	if ($n ~ /^[^a-zA-Z0-9_]+$/)
-	    n++;
+    # match
+    #    extern _X_EXPORT type (* name[])(...)
+    if ($n ~ /^[^a-zA-Z0-9_]+$/)
+        n++;
 
-	# match
-	#	extern _X_EXPORT const name *const ...
-	if ($n ~ /^([^a-zA-Z0-9_]+)?const$/)
-	    n++;
+    # match
+    #	extern _X_EXPORT const name *const ...
+    if ($n ~ /^([^a-zA-Z0-9_]+)?const$/)
+        n++;
 
-	# actual name may be in the next line, as in
-	#   extern _X_EXPORT type
-	# possibly ending with a *
-	#   name(...)
-	if ($n == "" || $n ~ /^\*+$/) {
-	    getline;
-	    n = 1;
-	    # indent may have inserted a blank link
-	    if ($0 == "")
-		getline;
-	}
+    # actual name may be in the next line, as in
+    #   extern _X_EXPORT type
+    # possibly ending with a *
+    #   name(...)
+    if ($n == "" || $n ~ /^\*+$/) {
+        getline;
+        n = 1;
+        # indent may have inserted a blank link
+        if ($0 == "")
+        getline;
+    }
 
-	# dont modify $0 or $n
-	symbol = $n;
+    # dont modify $0 or $n
+    symbol = $n;
 
-	# remove starting non word chars
-	sub(/^[^a-zA-Z0-9_]+/, "",symbol);
+    # remove starting non word chars
+    sub(/^[^a-zA-Z0-9_]+/, "",symbol);
 
-	# remove from first non word to end of line
-	sub(/[^a-zA-Z0-9_].*/, "", symbol);
+    # remove from first non word to end of line
+    sub(/[^a-zA-Z0-9_].*/, "", symbol);
 
-	#print;
-	if (symbol != "")
-	    printf("    (void *) &%-50s /* %s:%s */\n", symbol ",", header, line);
+    #print;
+    if (symbol != "")
+        printf("    (void *) &%-50s /* %s:%s */\n", symbol ",", header, line);
     }
 }
 

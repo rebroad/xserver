@@ -32,7 +32,7 @@
  * where these differ
  */
 #define BitsMask(x,w)	((FB_ALLONES << ((x) & FB_MASK)) & \
-			 (FB_ALLONES >> ((FB_UNIT - ((x) + (w))) & FB_MASK)))
+             (FB_ALLONES >> ((FB_UNIT - ((x) + (w))) & FB_MASK)))
 
 #define Mask(x,w)	BitsMask((x)*(w),(w))
 
@@ -139,7 +139,7 @@ static const FbBits fbStipple1Bits[2] = {
  *  Example: srcX = 0 dstX = 8 (FB unit 32 dstBpp 8)
  *
  *	**** **** **** **** **** **** **** ****
- *	^		
+ *	^
  *	********  ********  ********  ********
  *		  ^
  *
@@ -149,12 +149,12 @@ static const FbBits fbStipple1Bits[2] = {
 
 #define LoadBits {\
     if (leftShift) { \
-	bitsRight = (src < srcEnd ? READ(src++) : 0); \
-	bits = (FbStipLeft (bitsLeft, leftShift) | \
-		FbStipRight(bitsRight, rightShift)); \
-	bitsLeft = bitsRight; \
+    bitsRight = (src < srcEnd ? READ(src++) : 0); \
+    bits = (FbStipLeft (bitsLeft, leftShift) | \
+        FbStipRight(bitsRight, rightShift)); \
+    bitsLeft = bitsRight; \
     } else \
-	bits = (src < srcEnd ? READ(src++) : 0); \
+    bits = (src < srcEnd ? READ(src++) : 0); \
 }
 
 void

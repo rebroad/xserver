@@ -927,9 +927,9 @@ glamor_get_transform_block_size(struct pixman_transform *transform,
 }
 
 #define VECTOR_FROM_POINT(p, x, y) do {\
-	p.v[0] = x;  \
-	p.v[1] = y;  \
-	p.v[2] = 1.0; } while (0)
+    p.v[0] = x;  \
+    p.v[1] = y;  \
+    p.v[2] = 1.0; } while (0)
 static void
 glamor_get_transform_extent_from_box(struct pixman_box32 *box,
                                      struct pixman_transform *transform)
@@ -1291,16 +1291,16 @@ glamor_composite_largepixmap_region(CARD8 op,
                     DEBUGF("mask clipped result %d region: \n", n_mask_regions);
 
 #define COMPOSITE_REGION(region) do {				\
-	if (!glamor_composite_clipped_region(op,		\
-			 null_source ? NULL : source,		\
-			 null_mask ? NULL : mask, dest,		\
-			 null_source ? NULL : source_pixmap,    \
-			 null_mask ? NULL : mask_pixmap, 	\
-			 dest_pixmap, region,		        \
-			 x_source, y_source, x_mask, y_mask,	\
-			 x_dest, y_dest)) {			\
-		assert(0);					\
-	}							\
+    if (!glamor_composite_clipped_region(op,		\
+             null_source ? NULL : source,		\
+             null_mask ? NULL : mask, dest,		\
+             null_source ? NULL : source_pixmap,    \
+             null_mask ? NULL : mask_pixmap, 	\
+             dest_pixmap, region,		        \
+             x_source, y_source, x_mask, y_mask,	\
+             x_dest, y_dest)) {			\
+        assert(0);					\
+    }							\
    } while(0)
 
                     for (k = 0; k < n_mask_regions; k++) {

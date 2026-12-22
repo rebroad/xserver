@@ -61,7 +61,7 @@ if get_option('input_thread') == 'false'
   enable_input_thread = false
 else
   enable_input_thread = cc.has_header_symbol('pthread.h',
-					     'PTHREAD_MUTEX_RECURSIVE')
+                         'PTHREAD_MUTEX_RECURSIVE')
   if not enable_input_thread and get_option('input_thread') == 'true'
     error('Input thread enabled and PTHREAD_MUTEX_RECURSIVE not found')
   endif

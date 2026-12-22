@@ -606,9 +606,9 @@ ilog2(int val)
     int bits;
 
     if (val <= 0)
-	return 0;
+    return 0;
     for (bits = 0; val != 0; bits++)
-	val >>= 1;
+    val >>= 1;
     return bits - 1;
 }
 

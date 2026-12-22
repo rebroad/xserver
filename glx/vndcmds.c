@@ -93,7 +93,7 @@ static void SetReplyHeader(ClientPtr client, void *replyPtr)
     rep->type = X_Reply;
     rep->sequenceNumber = client->sequence;
     if (client->swapped) {
-	swaps(&rep->sequenceNumber);
+    swaps(&rep->sequenceNumber);
     }
     rep->length = 0;
 }

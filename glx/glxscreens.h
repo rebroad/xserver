@@ -64,8 +64,8 @@ struct __GLXconfig {
     /* GLX */
     GLint visualID;
     GLint visualType;     /**< One of the GLX X visual types. (i.e.,
-			   * \c GLX_TRUE_COLOR, etc.)
-			   */
+               * \c GLX_TRUE_COLOR, etc.)
+               */
 
     /* EXT_visual_rating / GLX 1.2 */
     GLint visualRating;

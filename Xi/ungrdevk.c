@@ -24,7 +24,7 @@ in this Software without prior written authorization from The Open Group.
 
 Copyright 1989 by Hewlett-Packard Company, Palo Alto, California.
 
-			All Rights Reserved
+            All Rights Reserved
 
 Permission to use, copy, modify, and distribute this software and its
 documentation for any purpose and without fee is hereby granted,
@@ -66,8 +66,8 @@ SOFTWARE.
 #include "ungrdevk.h"
 
 #define AllModifiersMask ( \
-	ShiftMask | LockMask | ControlMask | Mod1Mask | Mod2Mask | \
-	Mod3Mask | Mod4Mask | Mod5Mask )
+    ShiftMask | LockMask | ControlMask | Mod1Mask | Mod2Mask | \
+    Mod3Mask | Mod4Mask | Mod5Mask )
 
 /***********************************************************************
  *

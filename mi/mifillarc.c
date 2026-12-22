@@ -469,10 +469,10 @@ miFillArcSliceSetup(xArc * arc, miArcSliceRec * slice, GCPtr pGC)
     wids++; \
     if (miFillArcLower(slw)) \
     { \
-	pts->x = xorg - x; \
-	pts->y = yorg + y + dy; \
-	pts++; \
-	*wids++ = slw; \
+    pts->x = xorg - x; \
+    pts->y = yorg + y + dy; \
+    pts++; \
+    *wids++ = slw; \
     }
 
 static int
@@ -528,23 +528,23 @@ miFillEllipseD(DrawablePtr pDraw, GCPtr pGC, xArc * arc, DDXPointPtr points, int
 #define ADDSPAN(l,r) \
     if (r >= l) \
     { \
-	pts->x = l; \
-	pts->y = ya; \
-	pts++; \
-	*wids++ = r - l + 1; \
+    pts->x = l; \
+    pts->y = ya; \
+    pts++; \
+    *wids++ = r - l + 1; \
     }
 
 #define ADDSLICESPANS(flip) \
     if (!flip) \
     { \
-	ADDSPAN(xl, xr); \
+    ADDSPAN(xl, xr); \
     } \
     else \
     { \
-	xc = xorg - x; \
-	ADDSPAN(xc, xr); \
-	xc += slw - 1; \
-	ADDSPAN(xl, xc); \
+    xc = xorg - x; \
+    ADDSPAN(xc, xr); \
+    xc += slw - 1; \
+    ADDSPAN(xl, xc); \
     }
 
 static int

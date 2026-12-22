@@ -77,28 +77,28 @@ fbDestroyGlyphCache(void)
 {
     if (glyphCache)
     {
-	pixman_glyph_cache_destroy (glyphCache);
-	glyphCache = NULL;
+    pixman_glyph_cache_destroy (glyphCache);
+    glyphCache = NULL;
     }
 }
 
 static void
 fbUnrealizeGlyph(ScreenPtr pScreen,
-		 GlyphPtr pGlyph)
+         GlyphPtr pGlyph)
 {
     if (glyphCache)
-	pixman_glyph_cache_remove (glyphCache, pGlyph, NULL);
+    pixman_glyph_cache_remove (glyphCache, pGlyph, NULL);
 }
 
 void
 fbGlyphs(CARD8 op,
-	 PicturePtr pSrc,
-	 PicturePtr pDst,
-	 PictFormatPtr maskFormat,
-	 INT16 xSrc,
-	 INT16 ySrc, int nlist,
-	 GlyphListPtr list,
-	 GlyphPtr *glyphs)
+     PicturePtr pSrc,
+     PicturePtr pDst,
+     PictFormatPtr maskFormat,
+     INT16 xSrc,
+     INT16 ySrc, int nlist,
+     GlyphListPtr list,
+     GlyphPtr *glyphs)
 {
 #define N_STACK_GLYPHS 512
     ScreenPtr pScreen = pDst->pDrawable->pScreen;
@@ -116,16 +116,16 @@ fbGlyphs(CARD8 op,
 
     n_glyphs = 0;
     for (i = 0; i < nlist; ++i)
-	n_glyphs += list[i].len;
+    n_glyphs += list[i].len;
 
     if (!glyphCache)
-	glyphCache = pixman_glyph_cache_create();
+    glyphCache = pixman_glyph_cache_create();
 
     pixman_glyph_cache_freeze (glyphCache);
 
     if (n_glyphs > N_STACK_GLYPHS) {
-	if (!(pglyphs = xallocarray(n_glyphs, sizeof(pixman_glyph_t))))
-	    goto out;
+    if (!(pglyphs = xallocarray(n_glyphs, sizeof(pixman_glyph_t))))
+        goto out;
     }
 
     i = 0;
@@ -135,74 +135,74 @@ fbGlyphs(CARD8 op,
         y += list->yOff;
         n = list->len;
         while (n--) {
-	    const void *g;
+        const void *g;
 
             glyph = *glyphs++;
 
-	    if (!(g = pixman_glyph_cache_lookup (glyphCache, glyph, NULL))) {
-		pixman_image_t *glyphImage;
-		PicturePtr pPicture;
-		int xoff, yoff;
+        if (!(g = pixman_glyph_cache_lookup (glyphCache, glyph, NULL))) {
+        pixman_image_t *glyphImage;
+        PicturePtr pPicture;
+        int xoff, yoff;
 
-		pPicture = GetGlyphPicture(glyph, pScreen);
-		if (!pPicture) {
-		    n_glyphs--;
-		    goto next;
-		}
+        pPicture = GetGlyphPicture(glyph, pScreen);
+        if (!pPicture) {
+            n_glyphs--;
+            goto next;
+        }
 
-		if (!(glyphImage = image_from_pict(pPicture, FALSE, &xoff, &yoff)))
-		    goto out;
+        if (!(glyphImage = image_from_pict(pPicture, FALSE, &xoff, &yoff)))
+            goto out;
 
-		g = pixman_glyph_cache_insert(glyphCache, glyph, NULL,
-					      glyph->info.x,
-					      glyph->info.y,
-					      glyphImage);
+        g = pixman_glyph_cache_insert(glyphCache, glyph, NULL,
+                          glyph->info.x,
+                          glyph->info.y,
+                          glyphImage);
 
-		free_pixman_pict(pPicture, glyphImage);
+        free_pixman_pict(pPicture, glyphImage);
 
-		if (!g)
-		    goto out;
-	    }
+        if (!g)
+            goto out;
+        }
 
-	    pglyphs[i].x = x;
-	    pglyphs[i].y = y;
-	    pglyphs[i].glyph = g;
-	    i++;
+        pglyphs[i].x = x;
+        pglyphs[i].y = y;
+        pglyphs[i].glyph = g;
+        i++;
 
-	next:
+    next:
             x += glyph->info.xOff;
             y += glyph->info.yOff;
-	}
-	list++;
+    }
+    list++;
     }
 
     if (!(srcImage = image_from_pict(pSrc, FALSE, &srcXoff, &srcYoff)))
-	goto out;
+    goto out;
 
     if (!(dstImage = image_from_pict(pDst, TRUE, &dstXoff, &dstYoff)))
-	goto out_free_src;
+    goto out_free_src;
 
     if (maskFormat) {
-	pixman_format_code_t format;
-	pixman_box32_t extents;
+    pixman_format_code_t format;
+    pixman_box32_t extents;
 
-	format = maskFormat->format | (maskFormat->depth << 24);
+    format = maskFormat->format | (maskFormat->depth << 24);
 
-	pixman_glyph_get_extents(glyphCache, n_glyphs, pglyphs, &extents);
+    pixman_glyph_get_extents(glyphCache, n_glyphs, pglyphs, &extents);
 
-	pixman_composite_glyphs(op, srcImage, dstImage, format,
-				xSrc + srcXoff + extents.x1 - xDst, ySrc + srcYoff + extents.y1 - yDst,
-				extents.x1, extents.y1,
-				extents.x1 + dstXoff, extents.y1 + dstYoff,
-				extents.x2 - extents.x1,
-				extents.y2 - extents.y1,
-				glyphCache, n_glyphs, pglyphs);
+    pixman_composite_glyphs(op, srcImage, dstImage, format,
+                xSrc + srcXoff + extents.x1 - xDst, ySrc + srcYoff + extents.y1 - yDst,
+                extents.x1, extents.y1,
+                extents.x1 + dstXoff, extents.y1 + dstYoff,
+                extents.x2 - extents.x1,
+                extents.y2 - extents.y1,
+                glyphCache, n_glyphs, pglyphs);
     }
     else {
-	pixman_composite_glyphs_no_mask(op, srcImage, dstImage,
-					xSrc + srcXoff - xDst, ySrc + srcYoff - yDst,
-					dstXoff, dstYoff,
-					glyphCache, n_glyphs, pglyphs);
+    pixman_composite_glyphs_no_mask(op, srcImage, dstImage,
+                    xSrc + srcXoff - xDst, ySrc + srcYoff - yDst,
+                    dstXoff, dstYoff,
+                    glyphCache, n_glyphs, pglyphs);
     }
 
     free_pixman_pict(pDst, dstImage);
@@ -213,7 +213,7 @@ out_free_src:
 out:
     pixman_glyph_cache_thaw(glyphCache);
     if (pglyphs != stack_glyphs)
-	free(pglyphs);
+    free(pglyphs);
 }
 
 static pixman_image_t *

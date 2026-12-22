@@ -82,8 +82,8 @@
  * by the number of bits in the supported depth.
  */
 #define WIN_SUPPORTED_BPPS	( (1 << (32 - 1)) | (1 << (24 - 1)) \
-				| (1 << (16 - 1)) | (1 << (15 - 1)) \
-				| (1 << ( 8 - 1)))
+                | (1 << (16 - 1)) | (1 << (15 - 1)) \
+                | (1 << ( 8 - 1)))
 #define WIN_CHECK_DEPTH		YES
 
 /*
@@ -238,8 +238,8 @@ static Atom func (void) {					\
     static int generation;					\
     static Atom atom;						\
     if (generation != serverGeneration) {			\
-	generation = serverGeneration;				\
-	atom = MakeAtom (atom_name, strlen (atom_name), TRUE);	\
+    generation = serverGeneration;				\
+    atom = MakeAtom (atom_name, strlen (atom_name), TRUE);	\
     }								\
     return atom;						\
 }
@@ -582,7 +582,7 @@ extern FARPROC g_fpDirectDrawCreateClipper;
     dixSetPrivate(&(pScreen)->devPrivates, g_iScreenPrivateKey, v)
 
 #define winScreenPriv(pScreen) \
-	winPrivScreenPtr pScreenPriv = winGetScreenPriv(pScreen)
+    winPrivScreenPtr pScreenPriv = winGetScreenPriv(pScreen)
 
 /*
  * Colormap privates macros
@@ -595,7 +595,7 @@ extern FARPROC g_fpDirectDrawCreateClipper;
     dixSetPrivate(&(pCmap)->devPrivates, g_iCmapPrivateKey, v)
 
 #define winCmapPriv(pCmap) \
-	winPrivCmapPtr pCmapPriv = winGetCmapPriv(pCmap)
+    winPrivCmapPtr pCmapPriv = winGetCmapPriv(pCmap)
 
 /*
  * GC privates macros
@@ -608,7 +608,7 @@ extern FARPROC g_fpDirectDrawCreateClipper;
     dixSetPrivate(&(pGC)->devPrivates, g_iGCPrivateKey, v)
 
 #define winGCPriv(pGC) \
-	winPrivGCPtr pGCPriv = winGetGCPriv(pGC)
+    winPrivGCPtr pGCPriv = winGetGCPriv(pGC)
 
 /*
  * Pixmap privates macros
@@ -621,7 +621,7 @@ extern FARPROC g_fpDirectDrawCreateClipper;
     dixLookupPrivate(&(pPixmap)->devPrivates, g_iPixmapPrivateKey, v)
 
 #define winPixmapPriv(pPixmap) \
-	winPrivPixmapPtr pPixmapPriv = winGetPixmapPriv(pPixmap)
+    winPrivPixmapPtr pPixmapPriv = winGetPixmapPriv(pPixmap)
 
 /*
  * Window privates macros
@@ -634,7 +634,7 @@ extern FARPROC g_fpDirectDrawCreateClipper;
     dixLookupPrivate(&(pWin)->devPrivates, g_iWindowPrivateKey, v)
 
 #define winWindowPriv(pWin) \
-	winPrivWinPtr pWinPriv = winGetWindowPriv(pWin)
+    winPrivWinPtr pWinPriv = winGetWindowPriv(pWin)
 
 /*
  * wrapper macros

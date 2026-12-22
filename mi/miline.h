@@ -126,15 +126,15 @@ extern _X_EXPORT void miSetZeroLineBias(ScreenPtr /* pScreen */ ,
     (_octant) = 0;				\
     (_sx) = (_SX);				\
     if (((_adx) = (_x2) - (_x1)) < 0) {		\
-	(_adx) = -(_adx);			\
-	(_sx = -(_sx));				\
-	(_octant) |= XDECREASING;		\
+    (_adx) = -(_adx);			\
+    (_sx = -(_sx));				\
+    (_octant) |= XDECREASING;		\
     }						\
     (_sy) = (_SY);				\
     if (((_ady) = (_y2) - (_y1)) < 0) {		\
-	(_ady) = -(_ady);			\
-	(_sy = -(_sy));				\
-	(_octant) |= YDECREASING;		\
+    (_ady) = -(_ady);			\
+    (_sy = -(_sy));				\
+    (_octant) |= YDECREASING;		\
     }
 
 #define SetYMajorOctant(_octant)	((_octant) |= YMAJOR)

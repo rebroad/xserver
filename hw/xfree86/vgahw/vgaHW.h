@@ -169,10 +169,10 @@ typedef struct _vgaHWRec {
 #define COLORMAP_SIZE 256
 
 #define DACDelay(hw) \
-	do { \
-	    (hw)->readST01((hw)); \
-	    (hw)->readST01((hw)); \
-	} while (0)
+    do { \
+        (hw)->readST01((hw)); \
+        (hw)->readST01((hw)); \
+    } while (0)
 
 /* Function Prototypes */
 

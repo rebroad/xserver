@@ -864,21 +864,21 @@ ProcessCommandLine(int argc, char *argv[])
                 nolock = TRUE;
         }
 #endif
-	else if ( strcmp( argv[i], "-maxclients") == 0)
-	{
-	    if (++i < argc) {
-		LimitClients = atoi(argv[i]);
-		if (LimitClients != 64 &&
-		    LimitClients != 128 &&
-		    LimitClients != 256 &&
-		    LimitClients != 512 &&
+    else if ( strcmp( argv[i], "-maxclients") == 0)
+    {
+        if (++i < argc) {
+        LimitClients = atoi(argv[i]);
+        if (LimitClients != 64 &&
+            LimitClients != 128 &&
+            LimitClients != 256 &&
+            LimitClients != 512 &&
                     LimitClients != 1024 &&
                     LimitClients != 2048) {
-		    FatalError("maxclients must be one of 64, 128, 256, 512, 1024 or 2048\n");
-		}
-	    } else
-		UseMsg();
-	}
+            FatalError("maxclients must be one of 64, 128, 256, 512, 1024 or 2048\n");
+        }
+        } else
+        UseMsg();
+    }
         else if (strcmp(argv[i], "-nolisten") == 0) {
             if (++i < argc) {
                 if (_XSERVTransNoListen(argv[i]))

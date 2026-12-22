@@ -98,8 +98,8 @@ typedef struct {
  * Overlap BoxPtr and Box elements
  */
 #define BOX_OVERLAP(pCbox,X1,Y1,X2,Y2) \
- 	(((pCbox)->x1 <= (X2)) && ((X1) <= (pCbox)->x2) && \
-	 ((pCbox)->y1 <= (Y2)) && ((Y1) <= (pCbox)->y2))
+    (((pCbox)->x1 <= (X2)) && ((X1) <= (pCbox)->x2) && \
+     ((pCbox)->y1 <= (Y2)) && ((Y1) <= (pCbox)->y2))
 
 /*
  * Overlap BoxPtr, origins, and rectangle
@@ -112,7 +112,7 @@ typedef struct {
  */
 #define ORGRECT_OVERLAP(pCbox,xorg,yorg,pRect) \
     ORG_OVERLAP((pCbox),(xorg),(yorg),(pRect)->x,(pRect)->y, \
-		(int)((pRect)->width), (int)((pRect)->height))
+        (int)((pRect)->width), (int)((pRect)->height))
 /*
  * Overlap BoxPtr and horizontal span
  */
@@ -522,15 +522,15 @@ miSpriteStoreColors(ColormapPtr pMap, int ndef, xColorItem * pdef)
 
 #define UpdateDAC(dev, plane,dac,mask) {\
     if (MaskMatch (dev->colors[plane].pixel,pdef[i].pixel,mask)) {\
-	dev->colors[plane].dac = pdef[i].dac; \
-	updated = 1; \
+    dev->colors[plane].dac = pdef[i].dac; \
+    updated = 1; \
     } \
 }
 
 #define CheckDirect(dev, plane) \
-	    UpdateDAC(dev, plane,red,redMask) \
-	    UpdateDAC(dev, plane,green,greenMask) \
-	    UpdateDAC(dev, plane,blue,blueMask)
+        UpdateDAC(dev, plane,red,redMask) \
+        UpdateDAC(dev, plane,green,greenMask) \
+        UpdateDAC(dev, plane,blue,blueMask)
 
             for (i = 0; i < ndef; i++) {
                 CheckDirect(pPriv, SOURCE_COLOR)

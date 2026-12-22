@@ -44,8 +44,8 @@ typedef struct _Picture *PicturePtr;
  * gray/color formats use a visual index instead of argb
  */
 #define PICT_VISFORMAT(bpp,type,vi)	(((bpp) << 24) |  \
-					 ((type) << 16) | \
-					 ((vi)))
+                     ((type) << 16) | \
+                     ((vi)))
 
 #define PICT_FORMAT_BPP(f)	PIXMAN_FORMAT_BPP(f)
 #define PICT_FORMAT_TYPE(f)	PIXMAN_FORMAT_TYPE(f)
@@ -210,8 +210,8 @@ typedef pixman_fixed_t xFixed;
 
 /* whether 't' is a well defined not obviously empty trapezoid */
 #define xTrapezoidValid(t)  ((t)->left.p1.y != (t)->left.p2.y && \
-			     (t)->right.p1.y != (t)->right.p2.y && \
-			     ((t)->bottom > (t)->top))
+                 (t)->right.p1.y != (t)->right.p2.y && \
+                 ((t)->bottom > (t)->top))
 
 /*
  * Standard NTSC luminance conversions:
@@ -226,7 +226,7 @@ typedef pixman_fixed_t xFixed;
  */
 
 #define CvtR8G8B8toY15(s)	(((((s) >> 16) & 0xff) * 153 + \
-				  (((s) >>  8) & 0xff) * 301 + \
-				  (((s)      ) & 0xff) * 58) >> 2)
+                  (((s) >>  8) & 0xff) * 301 + \
+                  (((s)      ) & 0xff) * 58) >> 2)
 
 #endif                          /* _PICTURE_H_ */

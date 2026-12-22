@@ -942,7 +942,7 @@ ephyrHostXVPutImage(KdScreenInfo * a_info,
                                 0,
                                 a_clip_rect_nums,
                                 rects);
-	free(rects);
+    free(rects);
     }
     xcb_xv_put_image(conn,
                      port_priv->port_number,

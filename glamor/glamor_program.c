@@ -673,14 +673,14 @@ glamor_setup_program_render(CARD8                 op,
 
     if (alpha == glamor_program_alpha_ca_first) {
 
-	  /* Make sure we can also build the second program before
-	   * deciding to use this path.
-	   */
-	  if (!glamor_setup_one_program_render(screen,
-					       &program_render->progs[source_type][glamor_program_alpha_ca_second],
-					       source_type, glamor_program_alpha_ca_second, prim,
-					       defines))
-	      return NULL;
+      /* Make sure we can also build the second program before
+       * deciding to use this path.
+       */
+      if (!glamor_setup_one_program_render(screen,
+                           &program_render->progs[source_type][glamor_program_alpha_ca_second],
+                           source_type, glamor_program_alpha_ca_second, prim,
+                           defines))
+          return NULL;
     }
     return prog;
 }

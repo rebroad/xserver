@@ -557,8 +557,8 @@ __glXGetDrawable(__GLXcontext * glxc, GLXDrawable drawId, ClientPtr client,
     pGlxDraw = pGlxScreen->createDrawable(client, pGlxScreen, pDraw, drawId,
                                           GLX_DRAWABLE_WINDOW, drawId, config);
     if (!pGlxDraw) {
-	*error = BadAlloc;
-	return NULL;
+    *error = BadAlloc;
+    return NULL;
     }
 
     /* since we are creating the drawablePrivate, drawId should be new */
@@ -1100,17 +1100,17 @@ DoGetFBConfigs(__GLXclientState * cl, unsigned screen)
         WRITE_PAIR(GLX_BIND_TO_MIPMAP_TEXTURE_EXT, modes->bindToMipmapTexture);
         WRITE_PAIR(GLX_BIND_TO_TEXTURE_TARGETS_EXT,
                    modes->bindToTextureTargets);
-	/* can't report honestly until mesa is fixed */
-	WRITE_PAIR(GLX_Y_INVERTED_EXT, GLX_DONT_CARE);
-	if (modes->drawableType & GLX_PBUFFER_BIT) {
-	    WRITE_PAIR(GLX_MAX_PBUFFER_WIDTH, modes->maxPbufferWidth);
-	    WRITE_PAIR(GLX_MAX_PBUFFER_HEIGHT, modes->maxPbufferHeight);
-	    WRITE_PAIR(GLX_MAX_PBUFFER_PIXELS, modes->maxPbufferPixels);
-	    WRITE_PAIR(GLX_OPTIMAL_PBUFFER_WIDTH_SGIX,
-		       modes->optimalPbufferWidth);
-	    WRITE_PAIR(GLX_OPTIMAL_PBUFFER_HEIGHT_SGIX,
-		       modes->optimalPbufferHeight);
-	}
+    /* can't report honestly until mesa is fixed */
+    WRITE_PAIR(GLX_Y_INVERTED_EXT, GLX_DONT_CARE);
+    if (modes->drawableType & GLX_PBUFFER_BIT) {
+        WRITE_PAIR(GLX_MAX_PBUFFER_WIDTH, modes->maxPbufferWidth);
+        WRITE_PAIR(GLX_MAX_PBUFFER_HEIGHT, modes->maxPbufferHeight);
+        WRITE_PAIR(GLX_MAX_PBUFFER_PIXELS, modes->maxPbufferPixels);
+        WRITE_PAIR(GLX_OPTIMAL_PBUFFER_WIDTH_SGIX,
+               modes->optimalPbufferWidth);
+        WRITE_PAIR(GLX_OPTIMAL_PBUFFER_HEIGHT_SGIX,
+               modes->optimalPbufferHeight);
+    }
         /* Add attribute only if its value is not default. */
         if (modes->sRGBCapable != GL_FALSE) {
             WRITE_PAIR(GLX_FRAMEBUFFER_SRGB_CAPABLE_EXT, modes->sRGBCapable);
@@ -2205,12 +2205,12 @@ __glXDisp_RenderLarge(__GLXclientState * cl, GLbyte * pc)
          ** Make enough space in the buffer, then copy the entire request.
          */
         if (glxc->largeCmdBufSize < cmdlen) {
-	    GLbyte *newbuf = glxc->largeCmdBuf;
+        GLbyte *newbuf = glxc->largeCmdBuf;
 
-	    if (!(newbuf = realloc(newbuf, cmdlen)))
-		return BadAlloc;
+        if (!(newbuf = realloc(newbuf, cmdlen)))
+        return BadAlloc;
 
-	    glxc->largeCmdBuf = newbuf;
+        glxc->largeCmdBuf = newbuf;
             glxc->largeCmdBufSize = cmdlen;
         }
         memcpy(glxc->largeCmdBuf, pc, dataBytes);

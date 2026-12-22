@@ -26,8 +26,8 @@
  */
 
 /*
-	X Input Serial Buffer routines for use in any XInput driver that accesses
-	a serial device.
+    X Input Serial Buffer routines for use in any XInput driver that accesses
+    a serial device.
 */
 
 /*****************************************************************************

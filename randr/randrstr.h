@@ -455,32 +455,32 @@ extern _X_EXPORT RESTYPE RRCrtcType, RRModeType, RROutputType, RRProviderType, R
 
 #define VERIFY_RR_OUTPUT(id, ptr, a)\
     {\
-	int rc = dixLookupResourceByType((void **)&(ptr), id,\
-	                                 RROutputType, client, a);\
-	if (rc != Success) {\
-	    client->errorValue = id;\
-	    return rc;\
-	}\
+    int rc = dixLookupResourceByType((void **)&(ptr), id,\
+                                     RROutputType, client, a);\
+    if (rc != Success) {\
+        client->errorValue = id;\
+        return rc;\
+    }\
     }
 
 #define VERIFY_RR_CRTC(id, ptr, a)\
     {\
-	int rc = dixLookupResourceByType((void **)&(ptr), id,\
-	                                 RRCrtcType, client, a);\
-	if (rc != Success) {\
-	    client->errorValue = id;\
-	    return rc;\
-	}\
+    int rc = dixLookupResourceByType((void **)&(ptr), id,\
+                                     RRCrtcType, client, a);\
+    if (rc != Success) {\
+        client->errorValue = id;\
+        return rc;\
+    }\
     }
 
 #define VERIFY_RR_MODE(id, ptr, a)\
     {\
-	int rc = dixLookupResourceByType((void **)&(ptr), id,\
-	                                 RRModeType, client, a);\
-	if (rc != Success) {\
-	    client->errorValue = id;\
-	    return rc;\
-	}\
+    int rc = dixLookupResourceByType((void **)&(ptr), id,\
+                                     RRModeType, client, a);\
+    if (rc != Success) {\
+        client->errorValue = id;\
+        return rc;\
+    }\
     }
 
 #define VERIFY_RR_PROVIDER(id, ptr, a)\
@@ -1149,53 +1149,53 @@ randr extension implementation structure
 
 Query state:
     ProcRRGetScreenInfo/ProcRRGetScreenResources
-	RRGetInfo
+    RRGetInfo
 
-	    • Request configuration from driver, either 1.0 or 1.2 style
-	    • These functions only record state changes, all
-	      other actions are pended until RRTellChanged is called
+        • Request configuration from driver, either 1.0 or 1.2 style
+        • These functions only record state changes, all
+          other actions are pended until RRTellChanged is called
 
-	    ->rrGetInfo
-	    1.0:
-		RRRegisterSize
-		RRRegisterRate
-		RRSetCurrentConfig
-	    1.2:
-		RRScreenSetSizeRange
-		RROutputSetCrtcs
-		RRModeGet
-		RROutputSetModes
-		RROutputSetConnection
-		RROutputSetSubpixelOrder
-		RROutputSetClones
-		RRCrtcNotify
+        ->rrGetInfo
+        1.0:
+        RRRegisterSize
+        RRRegisterRate
+        RRSetCurrentConfig
+        1.2:
+        RRScreenSetSizeRange
+        RROutputSetCrtcs
+        RRModeGet
+        RROutputSetModes
+        RROutputSetConnection
+        RROutputSetSubpixelOrder
+        RROutputSetClones
+        RRCrtcNotify
 
-	• Must delay scanning configuration until after ->rrGetInfo returns
-	  because some drivers will call SetCurrentConfig in the middle
-	  of the ->rrGetInfo operation.
+    • Must delay scanning configuration until after ->rrGetInfo returns
+      because some drivers will call SetCurrentConfig in the middle
+      of the ->rrGetInfo operation.
 
-	1.0:
+    1.0:
 
-	    • Scan old configuration, mirror to new structures
+        • Scan old configuration, mirror to new structures
 
-	    RRScanOldConfig
-		RRCrtcCreate
-		RROutputCreate
-		RROutputSetCrtcs
-		RROutputSetConnection
-		RROutputSetSubpixelOrder
-		RROldModeAdd	• This adds modes one-at-a-time
-		    RRModeGet
-		RRCrtcNotify
+        RRScanOldConfig
+        RRCrtcCreate
+        RROutputCreate
+        RROutputSetCrtcs
+        RROutputSetConnection
+        RROutputSetSubpixelOrder
+        RROldModeAdd	• This adds modes one-at-a-time
+            RRModeGet
+        RRCrtcNotify
 
-	• send events, reset pointer if necessary
+    • send events, reset pointer if necessary
 
-	RRTellChanged
-	    WalkTree (sending events)
+    RRTellChanged
+        WalkTree (sending events)
 
-	    • when layout has changed:
-		RRPointerScreenConfigured
-		RRSendConfigNotify
+        • when layout has changed:
+        RRPointerScreenConfigured
+        RRSendConfigNotify
 
 Asynchronous state setting (1.2 only)
     When setting state asynchronously, the driver invokes the
@@ -1205,12 +1205,12 @@ Asynchronous state setting (1.2 only)
 Set state
 
     ProcRRSetScreenConfig
-	RRCrtcSet
-	    1.2:
-		->rrCrtcSet
-		    RRCrtcNotify
-	    1.0:
-		->rrSetConfig
-		RRCrtcNotify
-	    RRTellChanged
+    RRCrtcSet
+        1.2:
+        ->rrCrtcSet
+            RRCrtcNotify
+        1.0:
+        ->rrSetConfig
+        RRCrtcNotify
+        RRTellChanged
  */

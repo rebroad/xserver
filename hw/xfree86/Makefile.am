@@ -41,9 +41,9 @@ SUBDIRS = common ddc x86emu $(INT10_SUBDIR) os-support parser \
 	  $(GLAMOR_EGL_SUBDIR) drivers
 
 DIST_SUBDIRS = common ddc i2c x86emu int10 fbdevhw os-support \
-               parser ramdac shadowfb vgahw \
-               loader dixmods xkb dri dri2 exa modes \
-	       utils doc man glamor_egl drivers
+			   parser ramdac shadowfb vgahw \
+			   loader dixmods xkb dri dri2 exa modes \
+		   utils doc man glamor_egl drivers
 
 bin_PROGRAMS = Xorg
 nodist_Xorg_SOURCES = sdksyms.c
@@ -54,33 +54,33 @@ AM_CPPFLAGS = $(XORG_INCS) -I$(srcdir)/parser \
 	-I$(srcdir)/dri -I$(srcdir)/dri2 -I$(top_srcdir)/dri3
 
 LOCAL_LIBS = \
-            $(MAIN_LIB) \
-            $(XSERVER_LIBS) \
-            loader/libloader.la \
-            common/libcommon.la \
-            os-support/libxorgos.la \
-            parser/libxf86config.la \
-            dixmods/libdixmods.la \
-            modes/libxf86modes.la \
-            ramdac/libramdac.la \
-            ddc/libddc.la \
-            i2c/libi2c.la \
-            $(XORG_LIBS) \
-            xkb/libxorgxkb.la \
-            $(DRI_LIB) \
-            $(DRI2_LIB) \
-	    $(DRI3_LIB) \
-	    $(GLXVND_LIB) \
-	    $(top_builddir)/fb/libfb.la \
-	    $(top_builddir)/miext/sync/libsync.la \
-            $(top_builddir)/mi/libmi.la \
-            $(top_builddir)/os/libos.la \
-	    $(top_builddir)/Xext/libXvidmode.la
+			$(MAIN_LIB) \
+			$(XSERVER_LIBS) \
+			loader/libloader.la \
+			common/libcommon.la \
+			os-support/libxorgos.la \
+			parser/libxf86config.la \
+			dixmods/libdixmods.la \
+			modes/libxf86modes.la \
+			ramdac/libramdac.la \
+			ddc/libddc.la \
+			i2c/libi2c.la \
+			$(XORG_LIBS) \
+			xkb/libxorgxkb.la \
+			$(DRI_LIB) \
+			$(DRI2_LIB) \
+		$(DRI3_LIB) \
+		$(GLXVND_LIB) \
+		$(top_builddir)/fb/libfb.la \
+		$(top_builddir)/miext/sync/libsync.la \
+			$(top_builddir)/mi/libmi.la \
+			$(top_builddir)/os/libos.la \
+		$(top_builddir)/Xext/libXvidmode.la
 
 Xorg_LDADD = \
-            $(LOCAL_LIBS) \
-            $(XORG_SYS_LIBS) \
-            $(XSERVER_SYS_LIBS)
+			$(LOCAL_LIBS) \
+			$(XORG_SYS_LIBS) \
+			$(XSERVER_SYS_LIBS)
 Xorg_DEPENDENCIES = $(LOCAL_LIBS)
 
 Xorg_LDFLAGS = $(LD_EXPORT_SYMBOLS_FLAG)

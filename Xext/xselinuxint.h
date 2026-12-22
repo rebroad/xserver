@@ -556,9 +556,9 @@ static struct security_class_mapping map[] = {
 
 /* x_resource "read" bits from the list above */
 #define SELinuxReadMask (DixReadAccess|DixGetAttrAccess|DixListPropAccess| \
-			 DixGetPropAccess|DixGetFocusAccess|DixListAccess| \
-			 DixShowAccess|DixBlendAccess|DixReceiveAccess| \
-			 DixUseAccess|DixDebugAccess)
+             DixGetPropAccess|DixGetFocusAccess|DixListAccess| \
+             DixShowAccess|DixBlendAccess|DixReceiveAccess| \
+             DixUseAccess|DixDebugAccess)
 
 #endif                          /* _XSELINUX_NEED_FLASK_MAP */
 #endif                          /* _XSELINUXINT_H */

@@ -70,13 +70,13 @@ static void deleteCursorHideCountsForScreen(ScreenPtr pScreen);
 
 #define VERIFY_CURSOR(pCursor, cursor, client, access)			\
     do {								\
-	int err;							\
-	err = dixLookupResourceByType((void **) &pCursor, cursor,	\
-				      RT_CURSOR, client, access);	\
-	if (err != Success) {						\
-	    client->errorValue = cursor;				\
-	    return err;							\
-	}								\
+    int err;							\
+    err = dixLookupResourceByType((void **) &pCursor, cursor,	\
+                      RT_CURSOR, client, access);	\
+    if (err != Success) {						\
+        client->errorValue = cursor;				\
+        return err;							\
+    }								\
     } while (0)
 
 /*

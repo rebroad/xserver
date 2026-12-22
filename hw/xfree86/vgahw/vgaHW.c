@@ -1530,10 +1530,10 @@ vgaHWSetRegCounts(ScrnInfoPtr scrp, int numCRTC, int numSequencer,
                   int numGraphics, int numAttribute)
 {
 #define VGAHWMINNUM(regtype) \
-	((newMode.num##regtype < regp->num##regtype) ? \
-	 (newMode.num##regtype) : (regp->num##regtype))
+    ((newMode.num##regtype < regp->num##regtype) ? \
+     (newMode.num##regtype) : (regp->num##regtype))
 #define VGAHWCOPYREGSET(regtype) \
-	memcpy (newMode.regtype, regp->regtype, VGAHWMINNUM(regtype))
+    memcpy (newMode.regtype, regp->regtype, VGAHWMINNUM(regtype))
 
     vgaRegRec newMode, newSaved;
     vgaRegPtr regp;

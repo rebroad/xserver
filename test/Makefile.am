@@ -7,11 +7,11 @@ tests_CPPFLAGS=
 CLEANFILES=
 
 tests_SOURCES = \
-        tests-common.c \
+		tests-common.c \
 	tests-common.h \
-        list.c \
-        string.c \
-        tests.c \
+		list.c \
+		string.c \
+		tests.c \
 	tests.h
 
 noinst_PROGRAMS = simple-xinit tests
@@ -59,14 +59,14 @@ AM_CPPFLAGS += \
 tests_CPPFLAGS += $(AM_CPPFLAGS)
 
 tests_SOURCES += \
-        fixes.c \
-        input.c \
-        misc.c \
-        signal-logging.c \
-        touch.c \
-        xfree86.c \
-        test_xkb.c \
-        xtest.c
+		fixes.c \
+		input.c \
+		misc.c \
+		signal-logging.c \
+		touch.c \
+		xfree86.c \
+		test_xkb.c \
+		xtest.c
 tests_CPPFLAGS += -DXORG_TESTS
 
 if RES
@@ -135,20 +135,20 @@ if XORG
 nodist_tests_SOURCES = sdksyms.c
 
 tests_LDADD += \
-            $(top_builddir)/hw/xfree86/loader/libloader.la \
-            $(top_builddir)/hw/xfree86/common/libcommon.la \
-            $(top_builddir)/hw/xfree86/os-support/libxorgos.la \
-            $(top_builddir)/hw/xfree86/parser/libxf86config.la \
-            $(top_builddir)/hw/xfree86/dixmods/libdixmods.la \
-            $(top_builddir)/hw/xfree86/modes/libxf86modes.la \
-            $(top_builddir)/hw/xfree86/ramdac/libramdac.la \
-            $(top_builddir)/hw/xfree86/ddc/libddc.la \
-            $(top_builddir)/hw/xfree86/i2c/libi2c.la \
-            $(top_builddir)/hw/xfree86/xkb/libxorgxkb.la \
-            $(top_builddir)/Xext/libXvidmode.la \
-            $(top_builddir)/fb/libfb.la \
-            $(XSERVER_LIBS) \
-            $(XORG_LIBS)
+			$(top_builddir)/hw/xfree86/loader/libloader.la \
+			$(top_builddir)/hw/xfree86/common/libcommon.la \
+			$(top_builddir)/hw/xfree86/os-support/libxorgos.la \
+			$(top_builddir)/hw/xfree86/parser/libxf86config.la \
+			$(top_builddir)/hw/xfree86/dixmods/libdixmods.la \
+			$(top_builddir)/hw/xfree86/modes/libxf86modes.la \
+			$(top_builddir)/hw/xfree86/ramdac/libramdac.la \
+			$(top_builddir)/hw/xfree86/ddc/libddc.la \
+			$(top_builddir)/hw/xfree86/i2c/libi2c.la \
+			$(top_builddir)/hw/xfree86/xkb/libxorgxkb.la \
+			$(top_builddir)/Xext/libXvidmode.la \
+			$(top_builddir)/fb/libfb.la \
+			$(XSERVER_LIBS) \
+			$(XORG_LIBS)
 
 if !SPECIAL_DTRACE_OBJECTS
 tests_LDADD += $(top_builddir)/os/libos.la

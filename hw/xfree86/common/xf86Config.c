@@ -75,32 +75,32 @@
  */
 #ifndef ALL_CONFIGPATH
 #define ALL_CONFIGPATH	"%A," "%R," \
-			"/etc/X11/%R," "%P/etc/X11/%R," \
-			"%E," "%F," \
-			"/etc/X11/%F," "%P/etc/X11/%F," \
-			"/etc/X11/%X," "/etc/%X," \
-			"%P/etc/X11/%X.%H," \
-			"%P/etc/X11/%X," \
-			"%P/lib/X11/%X.%H," \
-			"%P/lib/X11/%X"
+            "/etc/X11/%R," "%P/etc/X11/%R," \
+            "%E," "%F," \
+            "/etc/X11/%F," "%P/etc/X11/%F," \
+            "/etc/X11/%X," "/etc/%X," \
+            "%P/etc/X11/%X.%H," \
+            "%P/etc/X11/%X," \
+            "%P/lib/X11/%X.%H," \
+            "%P/lib/X11/%X"
 #endif
 #ifndef RESTRICTED_CONFIGPATH
 #define RESTRICTED_CONFIGPATH	"/etc/X11/%S," "%P/etc/X11/%S," \
-			"/etc/X11/%G," "%P/etc/X11/%G," \
-			"/etc/X11/%X," "/etc/%X," \
-			"%P/etc/X11/%X.%H," \
-			"%P/etc/X11/%X," \
-			"%P/lib/X11/%X.%H," \
-			"%P/lib/X11/%X"
+            "/etc/X11/%G," "%P/etc/X11/%G," \
+            "/etc/X11/%X," "/etc/%X," \
+            "%P/etc/X11/%X.%H," \
+            "%P/etc/X11/%X," \
+            "%P/lib/X11/%X.%H," \
+            "%P/lib/X11/%X"
 #endif
 #ifndef ALL_CONFIGDIRPATH
 #define ALL_CONFIGDIRPATH	"%A," "%R," \
-				"/etc/X11/%R," "%C/X11/%R," \
-				"/etc/X11/%X," "%C/X11/%X"
+                "/etc/X11/%R," "%C/X11/%R," \
+                "/etc/X11/%X," "%C/X11/%X"
 #endif
 #ifndef RESTRICTED_CONFIGDIRPATH
 #define RESTRICTED_CONFIGDIRPATH	"/etc/X11/%R," "%C/X11/%R," \
-					"/etc/X11/%X," "%C/X11/%X"
+                    "/etc/X11/%X," "%C/X11/%X"
 #endif
 #ifndef SYS_CONFIGDIRPATH
 #define SYS_CONFIGDIRPATH	"%D/X11/%X"
@@ -962,18 +962,18 @@ configServerFlags(XF86ConfFlagsPtr flagsconf, XF86OptionPtr layoutopts)
 
     from = X_DEFAULT;
     if (LimitClients != LIMITCLIENTS)
-	from = X_CMDLINE;
+    from = X_CMDLINE;
     i = -1;
     if (xf86GetOptValInteger(FlagOptions, FLAG_MAX_CLIENTS, &i)) {
         if (Ones(i) != 1 || i < 64 || i > 2048) {
-	    ErrorF("MaxClients must be one of 64, 128, 256, 512, 1024, or 2048\n");
+        ErrorF("MaxClients must be one of 64, 128, 256, 512, 1024, or 2048\n");
         } else {
             from = X_CONFIG;
             LimitClients = i;
         }
     }
     xf86Msg(from, "Max clients allowed: %i, resource mask: 0x%x\n",
-	    LimitClients, RESOURCE_ID_MASK);
+        LimitClients, RESOURCE_ID_MASK);
 }
 
 Bool

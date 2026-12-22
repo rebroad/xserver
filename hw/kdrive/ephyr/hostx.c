@@ -357,7 +357,7 @@ hostx_want_fullscreen(void)
 }
 
 static xcb_intern_atom_cookie_t cookie_WINDOW_STATE,
-				cookie_WINDOW_STATE_FULLSCREEN;
+                cookie_WINDOW_STATE_FULLSCREEN;
 
 static void
 hostx_set_fullscreen_hint(void)

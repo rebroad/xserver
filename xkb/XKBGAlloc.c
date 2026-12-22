@@ -457,45 +457,45 @@ _XkbGeomAlloc(void **old,
 }
 
 #define	_XkbAllocProps(g,n) _XkbGeomAlloc((void *)&(g)->properties,\
-				&(g)->num_properties,&(g)->sz_properties,\
-				(n),sizeof(XkbPropertyRec))
+                &(g)->num_properties,&(g)->sz_properties,\
+                (n),sizeof(XkbPropertyRec))
 #define	_XkbAllocColors(g,n) _XkbGeomAlloc((void *)&(g)->colors,\
-				&(g)->num_colors,&(g)->sz_colors,\
-				(n),sizeof(XkbColorRec))
+                &(g)->num_colors,&(g)->sz_colors,\
+                (n),sizeof(XkbColorRec))
 #define	_XkbAllocShapes(g,n) _XkbGeomAlloc((void *)&(g)->shapes,\
-				&(g)->num_shapes,&(g)->sz_shapes,\
-				(n),sizeof(XkbShapeRec))
+                &(g)->num_shapes,&(g)->sz_shapes,\
+                (n),sizeof(XkbShapeRec))
 #define	_XkbAllocSections(g,n) _XkbGeomAlloc((void *)&(g)->sections,\
-				&(g)->num_sections,&(g)->sz_sections,\
-				(n),sizeof(XkbSectionRec))
+                &(g)->num_sections,&(g)->sz_sections,\
+                (n),sizeof(XkbSectionRec))
 #define	_XkbAllocDoodads(g,n) _XkbGeomAlloc((void *)&(g)->doodads,\
-				&(g)->num_doodads,&(g)->sz_doodads,\
-				(n),sizeof(XkbDoodadRec))
+                &(g)->num_doodads,&(g)->sz_doodads,\
+                (n),sizeof(XkbDoodadRec))
 #define	_XkbAllocKeyAliases(g,n) _XkbGeomAlloc((void *)&(g)->key_aliases,\
-				&(g)->num_key_aliases,&(g)->sz_key_aliases,\
-				(n),sizeof(XkbKeyAliasRec))
+                &(g)->num_key_aliases,&(g)->sz_key_aliases,\
+                (n),sizeof(XkbKeyAliasRec))
 
 #define	_XkbAllocOutlines(s,n) _XkbGeomAlloc((void *)&(s)->outlines,\
-				&(s)->num_outlines,&(s)->sz_outlines,\
-				(n),sizeof(XkbOutlineRec))
+                &(s)->num_outlines,&(s)->sz_outlines,\
+                (n),sizeof(XkbOutlineRec))
 #define	_XkbAllocRows(s,n) _XkbGeomAlloc((void *)&(s)->rows,\
-				&(s)->num_rows,&(s)->sz_rows,\
-				(n),sizeof(XkbRowRec))
+                &(s)->num_rows,&(s)->sz_rows,\
+                (n),sizeof(XkbRowRec))
 #define	_XkbAllocPoints(o,n) _XkbGeomAlloc((void *)&(o)->points,\
-				&(o)->num_points,&(o)->sz_points,\
-				(n),sizeof(XkbPointRec))
+                &(o)->num_points,&(o)->sz_points,\
+                (n),sizeof(XkbPointRec))
 #define	_XkbAllocKeys(r,n) _XkbGeomAlloc((void *)&(r)->keys,\
-				&(r)->num_keys,&(r)->sz_keys,\
-				(n),sizeof(XkbKeyRec))
+                &(r)->num_keys,&(r)->sz_keys,\
+                (n),sizeof(XkbKeyRec))
 #define	_XkbAllocOverlays(s,n) _XkbGeomAlloc((void *)&(s)->overlays,\
-				&(s)->num_overlays,&(s)->sz_overlays,\
-				(n),sizeof(XkbOverlayRec))
+                &(s)->num_overlays,&(s)->sz_overlays,\
+                (n),sizeof(XkbOverlayRec))
 #define	_XkbAllocOverlayRows(o,n) _XkbGeomAlloc((void *)&(o)->rows,\
-				&(o)->num_rows,&(o)->sz_rows,\
-				(n),sizeof(XkbOverlayRowRec))
+                &(o)->num_rows,&(o)->sz_rows,\
+                (n),sizeof(XkbOverlayRowRec))
 #define	_XkbAllocOverlayKeys(r,n) _XkbGeomAlloc((void *)&(r)->keys,\
-				&(r)->num_keys,&(r)->sz_keys,\
-				(n),sizeof(XkbOverlayKeyRec))
+                &(r)->num_keys,&(r)->sz_keys,\
+                (n),sizeof(XkbOverlayKeyRec))
 
 Status
 XkbAllocGeometry(XkbDescPtr xkb, XkbGeometrySizesPtr sizes)

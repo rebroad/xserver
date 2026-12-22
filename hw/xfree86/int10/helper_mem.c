@@ -281,10 +281,10 @@ xf86int10GetBiosLocationType(const xf86Int10InfoPtr pInt)
 
 #define CHECK_V_SEGMENT_RANGE(x)   \
     if (((x) << 4) < V_BIOS) { \
-	xf86DrvMsg(pInt->pScrn->scrnIndex, X_ERROR, \
-		   "V_BIOS address 0x%lx out of range\n", \
-		   (unsigned long)(x) << 4); \
-	return FALSE; \
+    xf86DrvMsg(pInt->pScrn->scrnIndex, X_ERROR, \
+           "V_BIOS address 0x%lx out of range\n", \
+           (unsigned long)(x) << 4); \
+    return FALSE; \
     }
 
 Bool

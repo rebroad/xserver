@@ -736,7 +736,7 @@ glamor_copy(DrawablePtr src,
             void *closure)
 {
     if (nbox == 0)
-	return;
+    return;
 
     if (glamor_copy_gl(src, dst, gc, box, nbox, dx, dy, reverse, upsidedown, bitplane, closure))
         return;

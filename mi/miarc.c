@@ -124,7 +124,7 @@ struct ibound {
 };
 
 #define boundedLe(value, bounds)\
-	((bounds).min <= (value) && (value) <= (bounds).max)
+    ((bounds).min <= (value) && (value) <= (bounds).max)
 
 struct line {
     double m, b;
@@ -3019,11 +3019,11 @@ struct finalSpan {
 static struct finalSpan *freeFinalSpans, *tmpFinalSpan;
 
 #define allocFinalSpan()   (freeFinalSpans ?\
-				((tmpFinalSpan = freeFinalSpans), \
-				 (freeFinalSpans = freeFinalSpans->next), \
-				 (tmpFinalSpan->next = 0), \
-				 tmpFinalSpan) : \
-			     realAllocSpan ())
+                ((tmpFinalSpan = freeFinalSpans), \
+                 (freeFinalSpans = freeFinalSpans->next), \
+                 (tmpFinalSpan->next = 0), \
+                 tmpFinalSpan) : \
+                 realAllocSpan ())
 
 #define SPAN_CHUNK_SIZE    128
 
@@ -3116,8 +3116,8 @@ fillSpans(DrawablePtr pDrawable, GCPtr pGC)
 #define SPAN_REALLOC	100
 
 #define findSpan(y) ((finalMiny <= (y) && (y) <= finalMaxy) ? \
-			  &finalSpans[(y) - finalMiny] : \
-			  realFindSpan (y))
+              &finalSpans[(y) - finalMiny] : \
+              realFindSpan (y))
 
 static struct finalSpan **
 realFindSpan(int y)

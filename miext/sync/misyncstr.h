@@ -82,7 +82,7 @@ extern DevPrivateKeyRec miSyncScreenPrivateKey;
 
 #define SYNC_SCREEN_PRIV(pScreen) 				\
     (SyncScreenPrivPtr) dixLookupPrivate(&pScreen->devPrivates,	\
-					 &miSyncScreenPrivateKey)
+                     &miSyncScreenPrivateKey)
 
 typedef struct _syncScreenPriv {
     /* Wrappable sync-specific screen functions */

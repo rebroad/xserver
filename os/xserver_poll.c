@@ -3,35 +3,35 @@
 
   NAME
 
-	poll - select(2)-based poll() emulation function for BSD systems.
+    poll - select(2)-based poll() emulation function for BSD systems.
 
   SYNOPSIS
-	#include "poll.h"
+    #include "poll.h"
 
-	struct pollfd
-	{
-	    int     fd;
-	    short   events;
-	    short   revents;
-	}
+    struct pollfd
+    {
+        int     fd;
+        short   events;
+        short   revents;
+    }
 
-	int poll (struct pollfd *pArray, unsigned long n_fds, int timeout)
+    int poll (struct pollfd *pArray, unsigned long n_fds, int timeout)
 
   DESCRIPTION
 
-	This file, and the accompanying "poll.h", implement the System V
-	poll(2) system call for BSD systems (which typically do not provide
-	poll()).  Poll() provides a method for multiplexing input and output
-	on multiple open file descriptors; in traditional BSD systems, that
-	capability is provided by select().  While the semantics of select()
-	differ from those of poll(), poll() can be readily emulated in terms
-	of select() -- which is how this function is implemented.
+    This file, and the accompanying "poll.h", implement the System V
+    poll(2) system call for BSD systems (which typically do not provide
+    poll()).  Poll() provides a method for multiplexing input and output
+    on multiple open file descriptors; in traditional BSD systems, that
+    capability is provided by select().  While the semantics of select()
+    differ from those of poll(), poll() can be readily emulated in terms
+    of select() -- which is how this function is implemented.
 
   REFERENCES
-	Stevens, W. Richard. Unix Network Programming.  Prentice-Hall, 1990.
+    Stevens, W. Richard. Unix Network Programming.  Prentice-Hall, 1990.
 
   NOTES
-	1. This software requires an ANSI C compiler.
+    1. This software requires an ANSI C compiler.
 
   LICENSE
 
@@ -70,7 +70,7 @@
 
 
 /*---------------------------------------------------------------------------*\
-				 Includes
+                 Includes
 \*---------------------------------------------------------------------------*/
 
 #ifdef HAVE_DIX_CONFIG_H
@@ -89,7 +89,7 @@
 #endif
 
 /*---------------------------------------------------------------------------*\
-				  Macros
+                  Macros
 \*---------------------------------------------------------------------------*/
 
 #ifndef MAX
@@ -97,15 +97,15 @@
 #endif
 
 /*---------------------------------------------------------------------------*\
-			     Private Functions
+                 Private Functions
 \*---------------------------------------------------------------------------*/
 
 static int map_poll_spec
-			(struct pollfd *pArray,
+            (struct pollfd *pArray,
                          nfds_t         n_fds,
-			  fd_set        *pReadSet,
-			  fd_set        *pWriteSet,
-			  fd_set        *pExceptSet)
+              fd_set        *pReadSet,
+              fd_set        *pWriteSet,
+              fd_set        *pExceptSet)
 {
     register nfds_t  i;                      /* loop control */
     register struct  pollfd *pCur;           /* current array element */
@@ -122,35 +122,35 @@ static int map_poll_spec
         if (pCur->fd < 0)
             continue;
 
-	if (pCur->events & POLLIN)
-	{
-	    /* "Input Ready" notification desired. */
-	    FD_SET (pCur->fd, pReadSet);
-	}
+    if (pCur->events & POLLIN)
+    {
+        /* "Input Ready" notification desired. */
+        FD_SET (pCur->fd, pReadSet);
+    }
 
-	if (pCur->events & POLLOUT)
-	{
-	    /* "Output Possible" notification desired. */
-	    FD_SET (pCur->fd, pWriteSet);
-	}
+    if (pCur->events & POLLOUT)
+    {
+        /* "Output Possible" notification desired. */
+        FD_SET (pCur->fd, pWriteSet);
+    }
 
-	if (pCur->events & POLLPRI)
-	{
-	    /*
-	       "Exception Occurred" notification desired.  (Exceptions
-	       include out of band data.
-	    */
-	    FD_SET (pCur->fd, pExceptSet);
-	}
+    if (pCur->events & POLLPRI)
+    {
+        /*
+           "Exception Occurred" notification desired.  (Exceptions
+           include out of band data.
+        */
+        FD_SET (pCur->fd, pExceptSet);
+    }
 
-	max_fd = MAX (max_fd, pCur->fd);
+    max_fd = MAX (max_fd, pCur->fd);
     }
 
     return max_fd;
 }
 
 static struct timeval *map_timeout
-			(int poll_timeout, struct timeval *pSelTimeout)
+            (int poll_timeout, struct timeval *pSelTimeout)
 {
     struct timeval *pResult;
 
@@ -173,30 +173,30 @@ static struct timeval *map_timeout
 
     switch (poll_timeout)
     {
-	case -1:
-	    /*
-	       A NULL timeout structure tells select() to wait indefinitely.
-	    */
-	    pResult = (struct timeval *) NULL;
-	    break;
+    case -1:
+        /*
+           A NULL timeout structure tells select() to wait indefinitely.
+        */
+        pResult = (struct timeval *) NULL;
+        break;
 
-	case 0:
-	    /*
-	       "Return immediately" (test) is specified by all zeros in
-	       a timeval structure.
-	    */
-	    pSelTimeout->tv_sec  = 0;
-	    pSelTimeout->tv_usec = 0;
-	    pResult = pSelTimeout;
-	    break;
+    case 0:
+        /*
+           "Return immediately" (test) is specified by all zeros in
+           a timeval structure.
+        */
+        pSelTimeout->tv_sec  = 0;
+        pSelTimeout->tv_usec = 0;
+        pResult = pSelTimeout;
+        break;
 
-	default:
-	    /* Wait the specified number of milliseconds. */
-	    pSelTimeout->tv_sec  = poll_timeout / 1000; /* get seconds */
-	    poll_timeout        %= 1000;                /* remove seconds */
-	    pSelTimeout->tv_usec = poll_timeout * 1000; /* get microseconds */
-	    pResult = pSelTimeout;
-	    break;
+    default:
+        /* Wait the specified number of milliseconds. */
+        pSelTimeout->tv_sec  = poll_timeout / 1000; /* get seconds */
+        poll_timeout        %= 1000;                /* remove seconds */
+        pSelTimeout->tv_usec = poll_timeout * 1000; /* get microseconds */
+        pResult = pSelTimeout;
+        break;
     }
 
 
@@ -204,11 +204,11 @@ static struct timeval *map_timeout
 }
 
 static void map_select_results
-			 (struct pollfd *pArray,
-			  unsigned long  n_fds,
-			  fd_set        *pReadSet,
-			  fd_set        *pWriteSet,
-			  fd_set        *pExceptSet)
+             (struct pollfd *pArray,
+              unsigned long  n_fds,
+              fd_set        *pReadSet,
+              fd_set        *pWriteSet,
+              fd_set        *pExceptSet)
 {
     register unsigned long  i;                   /* loop control */
     register struct	    pollfd *pCur;        /* current array element */
@@ -220,28 +220,28 @@ static void map_select_results
         if (pCur->fd < 0)
             continue;
 
-	/* Exception events take priority over input events. */
+    /* Exception events take priority over input events. */
 
-	pCur->revents = 0;
-	if (FD_ISSET (pCur->fd, pExceptSet))
-	    pCur->revents |= POLLPRI;
+    pCur->revents = 0;
+    if (FD_ISSET (pCur->fd, pExceptSet))
+        pCur->revents |= POLLPRI;
 
-	else if (FD_ISSET (pCur->fd, pReadSet))
-	    pCur->revents |= POLLIN;
+    else if (FD_ISSET (pCur->fd, pReadSet))
+        pCur->revents |= POLLIN;
 
-	if (FD_ISSET (pCur->fd, pWriteSet))
-	    pCur->revents |= POLLOUT;
+    if (FD_ISSET (pCur->fd, pWriteSet))
+        pCur->revents |= POLLOUT;
     }
 
     return;
 }
 
 /*---------------------------------------------------------------------------*\
-			     Public Functions
+                 Public Functions
 \*---------------------------------------------------------------------------*/
 
 int xserver_poll
-	(struct pollfd *pArray, unsigned long n_fds, int timeout)
+    (struct pollfd *pArray, unsigned long n_fds, int timeout)
 {
     fd_set  read_descs;                          /* input file descs */
     fd_set  write_descs;                         /* output file descs */
@@ -260,7 +260,7 @@ int xserver_poll
     /* Map the poll() file descriptor list in the select() data structures. */
 
     max_fd = map_poll_spec (pArray, n_fds,
-			    &read_descs, &write_descs, &except_descs);
+                &read_descs, &write_descs, &except_descs);
 
     /* Map the poll() timeout value in the select() timeout structure. */
 
@@ -269,12 +269,12 @@ int xserver_poll
     /* Make the select() call. */
 
     ready_descriptors = select (max_fd + 1, &read_descs, &write_descs,
-				&except_descs, pTimeout);
+                &except_descs, pTimeout);
 
     if (ready_descriptors >= 0)
     {
-	map_select_results (pArray, n_fds,
-			    &read_descs, &write_descs, &except_descs);
+    map_select_results (pArray, n_fds,
+                &read_descs, &write_descs, &except_descs);
     }
 
     return ready_descriptors;

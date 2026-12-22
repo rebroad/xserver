@@ -95,11 +95,11 @@ typedef struct _XkbEventCause {
 } XkbEventCauseRec, *XkbEventCausePtr;
 
 #define	XkbSetCauseKey(c,k,e)	{ (c)->kc= (k),(c)->event= (e),\
-				  (c)->mjr= (c)->mnr= 0; \
-				  (c)->client= NULL; }
+                  (c)->mjr= (c)->mnr= 0; \
+                  (c)->client= NULL; }
 #define	XkbSetCauseReq(c,j,n,cl) { (c)->kc= (c)->event= 0,\
-				  (c)->mjr= (j),(c)->mnr= (n);\
-				  (c)->client= (cl); }
+                  (c)->mjr= (j),(c)->mnr= (n);\
+                  (c)->client= (cl); }
 #define	XkbSetCauseCoreReq(c,e,cl) XkbSetCauseReq(c,e,0,cl)
 #define	XkbSetCauseXkbReq(c,e,cl)  XkbSetCauseReq(c,XkbReqCode,e,cl)
 #define	XkbSetCauseUnknown(c)	   XkbSetCauseKey(c,0,0)
@@ -239,7 +239,7 @@ typedef struct _XkbSrvLedInfo {
 #define _XkbClientIsAncient             (1<<6)
 
 #define	_XkbWantsDetectableAutoRepeat(c)\
-	((c)->xkbClientFlags&XkbPCF_DetectableAutoRepeatMask)
+    ((c)->xkbClientFlags&XkbPCF_DetectableAutoRepeatMask)
 
 /*
  * Settings for flags field
@@ -261,28 +261,28 @@ typedef struct {
 } xkbDeviceInfoRec, *xkbDeviceInfoPtr;
 
 #define WRAP_PROCESS_INPUT_PROC(device, oldprocs, proc, unwrapproc) \
-	device->public.processInputProc = proc; \
-	oldprocs->processInputProc = \
-	oldprocs->realInputProc = device->public.realInputProc; \
-	device->public.realInputProc = proc; \
-	oldprocs->unwrapProc = device->unwrapProc; \
-	device->unwrapProc = unwrapproc;
+    device->public.processInputProc = proc; \
+    oldprocs->processInputProc = \
+    oldprocs->realInputProc = device->public.realInputProc; \
+    device->public.realInputProc = proc; \
+    oldprocs->unwrapProc = device->unwrapProc; \
+    device->unwrapProc = unwrapproc;
 
 #define COND_WRAP_PROCESS_INPUT_PROC(device, oldprocs, proc, unwrapproc) \
-	if (device->public.processInputProc == device->public.realInputProc)\
-	    device->public.processInputProc = proc; \
-	oldprocs->processInputProc = \
-	oldprocs->realInputProc = device->public.realInputProc; \
-	device->public.realInputProc = proc; \
-	oldprocs->unwrapProc = device->unwrapProc; \
-	device->unwrapProc = unwrapproc;
+    if (device->public.processInputProc == device->public.realInputProc)\
+        device->public.processInputProc = proc; \
+    oldprocs->processInputProc = \
+    oldprocs->realInputProc = device->public.realInputProc; \
+    device->public.realInputProc = proc; \
+    oldprocs->unwrapProc = device->unwrapProc; \
+    device->unwrapProc = unwrapproc;
 
 #define UNWRAP_PROCESS_INPUT_PROC(device, oldprocs, backupproc) \
         backupproc = device->public.realInputProc; \
-	if (device->public.processInputProc == device->public.realInputProc)\
-	    device->public.processInputProc = oldprocs->realInputProc; \
-	device->public.realInputProc = oldprocs->realInputProc; \
-	device->unwrapProc = oldprocs->unwrapProc;
+    if (device->public.processInputProc == device->public.realInputProc)\
+        device->public.processInputProc = oldprocs->realInputProc; \
+    device->public.realInputProc = oldprocs->realInputProc; \
+    device->unwrapProc = oldprocs->unwrapProc;
 
 extern _X_EXPORT DevPrivateKeyRec xkbDevicePrivateKeyRec;
 
@@ -298,7 +298,7 @@ extern void xkbUnwrapProc(DeviceIntPtr, DeviceHandleProc, void *);
 
 #define XkbAX_KRGMask	 (XkbSlowKeysMask|XkbBounceKeysMask)
 #define	XkbAllFilteredEventsMask \
-	(XkbAccessXKeysMask|XkbRepeatKeysMask|XkbMouseKeysAccelMask|XkbAX_KRGMask)
+    (XkbAccessXKeysMask|XkbRepeatKeysMask|XkbMouseKeysAccelMask|XkbAX_KRGMask)
 
 /***====================================================================***/
 
@@ -838,7 +838,7 @@ extern Bool XkbCopyKeymap(XkbDescPtr /* dst */ ,
                           XkbDescPtr /* src */ );
 
 extern _X_EXPORT Bool XkbCopyDeviceKeymap(DeviceIntPtr /* dst */,
-					  DeviceIntPtr /* src */);
+                      DeviceIntPtr /* src */);
 
 extern _X_EXPORT Bool XkbDeviceApplyKeymap(DeviceIntPtr /* dst */ ,
                                            XkbDescPtr /* src */ );
@@ -893,7 +893,7 @@ extern _X_EXPORT XkbDescPtr XkbCompileKeymap(DeviceIntPtr /* dev */ ,
     );
 
 extern _X_EXPORT XkbDescPtr XkbCompileKeymapFromString(DeviceIntPtr dev,
-						       const char *keymap,
-						       int keymap_length);
+                               const char *keymap,
+                               int keymap_length);
 
 #endif                          /* _XKBSRV_H_ */

@@ -63,7 +63,7 @@
 #define GET_ABI_MINOR(v)	((v) & ABI_MINOR_MASK)
 #define GET_ABI_MAJOR(v)	(((v) & ABI_MAJOR_MASK) >> 16)
 #define SET_ABI_VERSION(maj, min) \
-		((((maj) << 16) & ABI_MAJOR_MASK) | ((min) & ABI_MINOR_MASK))
+        ((((maj) << 16) & ABI_MAJOR_MASK) | ((min) & ABI_MINOR_MASK))
 
 /*
  * ABI versions.  Each version has a major and minor revision.  Modules
@@ -142,7 +142,7 @@ typedef struct {
 } XF86ModReqInfo;
 
 #define MODULE_VERSION_NUMERIC(maj, min, patch) \
-	((((maj) & 0xFF) << 24) | (((min) & 0xFF) << 16) | (patch & 0xFFFF))
+    ((((maj) & 0xFF) << 24) | (((min) & 0xFF) << 16) | (patch & 0xFFFF))
 #define GET_MODULE_MAJOR_VERSION(vers)	(((vers) >> 24) & 0xFF)
 #define GET_MODULE_MINOR_VERSION(vers)	(((vers) >> 16) & 0xFF)
 #define GET_MODULE_PATCHLEVEL(vers)	((vers) & 0xFFFF)

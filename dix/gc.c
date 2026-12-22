@@ -113,7 +113,7 @@ ValidateGC(DrawablePtr pDraw, GC * pGC)
  */
 
 #define NEXTVAL(_type, _var) { \
-	_var = (_type)(pUnion->val); pUnion++; \
+    _var = (_type)(pUnion->val); pUnion++; \
     }
 
 #define NEXT_PTR(_type, _var) { \

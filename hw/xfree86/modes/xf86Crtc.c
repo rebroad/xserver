@@ -2579,7 +2579,7 @@ xf86InitialConfiguration(ScrnInfoPtr scrn, Bool canGrow)
     if (ret == FALSE && canGrow) {
         if (!scrn->is_gpu)
             xf86DrvMsg(i, X_WARNING,
-		       "Unable to find connected outputs - setting %dx%d "
+               "Unable to find connected outputs - setting %dx%d "
                        "initial framebuffer\n",
                        no_output_width, no_output_height);
         have_outputs = FALSE;
@@ -2689,10 +2689,10 @@ xf86InitialConfiguration(ScrnInfoPtr scrn, Bool canGrow)
             }
         }
 
-	if (!scrn->is_gpu) {
+    if (!scrn->is_gpu) {
             scrn->display->virtualX = width;
             scrn->display->virtualY = height;
-	}
+    }
     }
 
     if (width > scrn->virtualX)
@@ -2879,7 +2879,7 @@ xf86SetDesiredModes(ScrnInfoPtr scrn)
                     config->output[o]->crtc = NULL;
             crtc->enabled = FALSE;
             ++failed;
-	}
+    }
     }
 
     xf86DisableUnusedFunctions(scrn);

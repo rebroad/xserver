@@ -146,7 +146,7 @@ xf86CheckHWCursor(ScreenPtr pScreen, CursorPtr cursor, xf86CursorInfoPtr infoPtr
 
     if (!xf86ScreenCheckHWCursor(pScreen, cursor, infoPtr)) {
         use_hw_cursor = FALSE;
-	goto unlock;
+    goto unlock;
     }
 
     /* ask each driver consuming a pixmap if it can support HW cursor */
@@ -159,14 +159,14 @@ xf86CheckHWCursor(ScreenPtr pScreen, CursorPtr cursor, xf86CursorInfoPtr infoPtr
         sPriv = dixLookupPrivate(&pSlave->devPrivates, xf86CursorScreenKey);
         if (!sPriv) { /* NULL if Option "SWCursor", possibly other conditions */
             use_hw_cursor = FALSE;
-	    break;
-	}
+        break;
+    }
 
         /* FALSE if HWCursor not supported by secondary */
         if (!xf86ScreenCheckHWCursor(pSlave, cursor, sPriv->CursorInfoPtr)) {
             use_hw_cursor = FALSE;
-	    break;
-	}
+        break;
+    }
     }
 
 unlock:

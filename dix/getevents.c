@@ -2012,10 +2012,10 @@ GetTouchEvents(InternalEvent *events, DeviceIntPtr dev, uint32_t ddx_touchid,
 
     /* Update the MD's coordinates, which are always in desktop space. */
     if (emulate_pointer && !IsMaster(dev) && !IsFloating(dev)) {
-	    DeviceIntPtr master = GetMaster(dev, MASTER_POINTER);
+        DeviceIntPtr master = GetMaster(dev, MASTER_POINTER);
 
-	    master->last.valuators[0] = screenx;
-	    master->last.valuators[1] = screeny;
+        master->last.valuators[0] = screenx;
+        master->last.valuators[1] = screeny;
     }
 
     event->root = scr->root->drawable.id;

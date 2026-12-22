@@ -76,23 +76,23 @@
 ** pointer.
 */
 #define __GLX_GET_ANSWER_BUFFER(res,cl,size,align)			 \
-    if (size < 0) return BadLength;                                      \
-    else if ((size) > sizeof(answerBuffer)) {				 \
+	if (size < 0) return BadLength;                                      \
+	else if ((size) > sizeof(answerBuffer)) {				 \
 	int bump;							 \
 	if ((cl)->returnBufSize < (size)+(align)) {			 \
-	    (cl)->returnBuf = (GLbyte*)realloc((cl)->returnBuf,	 	 \
+		(cl)->returnBuf = (GLbyte*)realloc((cl)->returnBuf,	 	 \
 						(size)+(align));         \
-	    if (!(cl)->returnBuf) {					 \
+		if (!(cl)->returnBuf) {					 \
 		return BadAlloc;					 \
-	    }								 \
-	    (cl)->returnBufSize = (size)+(align);			 \
+		}								 \
+		(cl)->returnBufSize = (size)+(align);			 \
 	}								 \
 	res = (char*)cl->returnBuf;					 \
 	bump = (long)(res) % (align);					 \
 	if (bump) res += (align) - (bump);				 \
-    } else {								 \
+	} else {								 \
 	res = (char *)answerBuffer;					 \
-    }
+	}
 
 #define __GLX_SEND_BYTE_ARRAY(len) \
 	WriteToClient(client, __GLX_PAD((len)*__GLX_SIZE_INT8), answer)
@@ -123,74 +123,74 @@
 	GLbyte sw
 
 #define __GLX_DECLARE_SWAP_ARRAY_VARIABLES \
-  	GLbyte *swapPC;		\
-  	GLbyte *swapEnd
+	GLbyte *swapPC;		\
+	GLbyte *swapEnd
 
 #define __GLX_SWAP_INT(pc) 			\
-  	sw = ((GLbyte *)(pc))[0]; 		\
-  	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[3]; 	\
-  	((GLbyte *)(pc))[3] = sw; 		\
-  	sw = ((GLbyte *)(pc))[1]; 		\
-  	((GLbyte *)(pc))[1] = ((GLbyte *)(pc))[2]; 	\
-  	((GLbyte *)(pc))[2] = sw;
+	sw = ((GLbyte *)(pc))[0]; 		\
+	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[3]; 	\
+	((GLbyte *)(pc))[3] = sw; 		\
+	sw = ((GLbyte *)(pc))[1]; 		\
+	((GLbyte *)(pc))[1] = ((GLbyte *)(pc))[2]; 	\
+	((GLbyte *)(pc))[2] = sw;
 
 #define __GLX_SWAP_SHORT(pc) \
-  	sw = ((GLbyte *)(pc))[0]; 		\
-  	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[1]; 	\
-  	((GLbyte *)(pc))[1] = sw;
+	sw = ((GLbyte *)(pc))[0]; 		\
+	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[1]; 	\
+	((GLbyte *)(pc))[1] = sw;
 
 #define __GLX_SWAP_DOUBLE(pc) \
-  	sw = ((GLbyte *)(pc))[0]; 		\
-  	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[7]; 	\
-  	((GLbyte *)(pc))[7] = sw; 		\
-  	sw = ((GLbyte *)(pc))[1]; 		\
-  	((GLbyte *)(pc))[1] = ((GLbyte *)(pc))[6]; 	\
-  	((GLbyte *)(pc))[6] = sw;			\
-  	sw = ((GLbyte *)(pc))[2]; 		\
-  	((GLbyte *)(pc))[2] = ((GLbyte *)(pc))[5]; 	\
-  	((GLbyte *)(pc))[5] = sw;			\
-  	sw = ((GLbyte *)(pc))[3]; 		\
-  	((GLbyte *)(pc))[3] = ((GLbyte *)(pc))[4]; 	\
-  	((GLbyte *)(pc))[4] = sw;
+	sw = ((GLbyte *)(pc))[0]; 		\
+	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[7]; 	\
+	((GLbyte *)(pc))[7] = sw; 		\
+	sw = ((GLbyte *)(pc))[1]; 		\
+	((GLbyte *)(pc))[1] = ((GLbyte *)(pc))[6]; 	\
+	((GLbyte *)(pc))[6] = sw;			\
+	sw = ((GLbyte *)(pc))[2]; 		\
+	((GLbyte *)(pc))[2] = ((GLbyte *)(pc))[5]; 	\
+	((GLbyte *)(pc))[5] = sw;			\
+	sw = ((GLbyte *)(pc))[3]; 		\
+	((GLbyte *)(pc))[3] = ((GLbyte *)(pc))[4]; 	\
+	((GLbyte *)(pc))[4] = sw;
 
 #define __GLX_SWAP_FLOAT(pc) \
-  	sw = ((GLbyte *)(pc))[0]; 		\
-  	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[3]; 	\
-  	((GLbyte *)(pc))[3] = sw; 		\
-  	sw = ((GLbyte *)(pc))[1]; 		\
-  	((GLbyte *)(pc))[1] = ((GLbyte *)(pc))[2]; 	\
-  	((GLbyte *)(pc))[2] = sw;
+	sw = ((GLbyte *)(pc))[0]; 		\
+	((GLbyte *)(pc))[0] = ((GLbyte *)(pc))[3]; 	\
+	((GLbyte *)(pc))[3] = sw; 		\
+	sw = ((GLbyte *)(pc))[1]; 		\
+	((GLbyte *)(pc))[1] = ((GLbyte *)(pc))[2]; 	\
+	((GLbyte *)(pc))[2] = sw;
 
 #define __GLX_SWAP_INT_ARRAY(pc, count) \
-  	swapPC = ((GLbyte *)(pc));		\
-  	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_INT32;\
-  	while (swapPC < swapEnd) {		\
-	    __GLX_SWAP_INT(swapPC);		\
-	    swapPC += __GLX_SIZE_INT32;		\
+	swapPC = ((GLbyte *)(pc));		\
+	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_INT32;\
+	while (swapPC < swapEnd) {		\
+		__GLX_SWAP_INT(swapPC);		\
+		swapPC += __GLX_SIZE_INT32;		\
 	}
 
 #define __GLX_SWAP_SHORT_ARRAY(pc, count) \
-  	swapPC = ((GLbyte *)(pc));		\
-  	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_INT16;\
-  	while (swapPC < swapEnd) {		\
-	    __GLX_SWAP_SHORT(swapPC);		\
-	    swapPC += __GLX_SIZE_INT16;		\
+	swapPC = ((GLbyte *)(pc));		\
+	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_INT16;\
+	while (swapPC < swapEnd) {		\
+		__GLX_SWAP_SHORT(swapPC);		\
+		swapPC += __GLX_SIZE_INT16;		\
 	}
 
 #define __GLX_SWAP_DOUBLE_ARRAY(pc, count) \
-  	swapPC = ((GLbyte *)(pc));		\
-  	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_FLOAT64;\
-  	while (swapPC < swapEnd) {		\
-	    __GLX_SWAP_DOUBLE(swapPC);		\
-	    swapPC += __GLX_SIZE_FLOAT64;	\
+	swapPC = ((GLbyte *)(pc));		\
+	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_FLOAT64;\
+	while (swapPC < swapEnd) {		\
+		__GLX_SWAP_DOUBLE(swapPC);		\
+		swapPC += __GLX_SIZE_FLOAT64;	\
 	}
 
 #define __GLX_SWAP_FLOAT_ARRAY(pc, count) \
-  	swapPC = ((GLbyte *)(pc));		\
-  	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_FLOAT32;\
-  	while (swapPC < swapEnd) {		\
-	    __GLX_SWAP_FLOAT(swapPC);		\
-	    swapPC += __GLX_SIZE_FLOAT32;	\
+	swapPC = ((GLbyte *)(pc));		\
+	swapEnd = ((GLbyte *)(pc)) + (count)*__GLX_SIZE_FLOAT32;\
+	while (swapPC < swapEnd) {		\
+		__GLX_SWAP_FLOAT(swapPC);		\
+		swapPC += __GLX_SIZE_FLOAT32;	\
 	}
 
 #define __GLX_SWAP_REPLY_HEADER() \

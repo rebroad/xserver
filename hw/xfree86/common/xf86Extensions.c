@@ -57,16 +57,16 @@
 static const ExtensionModule extensionModules[] = {
 #ifdef XF86VIDMODE
     {
-	XFree86VidModeExtensionInit,
-	XF86VIDMODENAME,
-	&noXFree86VidModeExtension
+    XFree86VidModeExtensionInit,
+    XF86VIDMODENAME,
+    &noXFree86VidModeExtension
     },
 #endif
 #ifdef XFreeXDGA
     {
-	XFree86DGAExtensionInit,
-	XF86DGANAME,
-	&noXFree86DGAExtension
+    XFree86DGAExtensionInit,
+    XF86DGANAME,
+    &noXFree86DGAExtension
     },
 #endif
 #ifdef XF86DRI

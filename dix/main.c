@@ -332,7 +332,7 @@ dix_main(int argc, char *argv[], char *envp[])
         dixFreePrivates(serverClient->devPrivates, PRIVATE_CLIENT);
         serverClient->devPrivates = NULL;
 
-	dixFreeRegistry();
+    dixFreeRegistry();
 
         FreeFonts();
 

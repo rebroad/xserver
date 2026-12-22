@@ -89,8 +89,8 @@
     input_unlock();
 
 #define WRAP_SPRITE do { pScreenPriv->miSprite = PointPriv->spriteFuncs;\
-    	PointPriv->spriteFuncs  = &VGAarbiterSpriteFuncs; 		\
-	} while (0)
+        PointPriv->spriteFuncs  = &VGAarbiterSpriteFuncs; 		\
+    } while (0)
 
 #define UNWRAP_SPRITE PointPriv->spriteFuncs = pScreenPriv->miSprite
 

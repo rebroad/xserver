@@ -166,7 +166,7 @@ extern _X_EXPORT char *XkbBehaviorText(XkbDescPtr /* xkb */ ,
 #define	XkbKSIsUpper(k)		(_XkbKSCheckCase(k)&_XkbKSUpper)
 #define XkbKSIsKeypad(k)	(((k)>=XK_KP_Space)&&((k)<=XK_KP_Equal))
 #define	XkbKSIsDeadKey(k)	\
-		(((k)>=XK_dead_grave)&&((k)<=XK_dead_semivoiced_sound))
+        (((k)>=XK_dead_grave)&&((k)<=XK_dead_semivoiced_sound))
 
 extern _X_EXPORT unsigned _XkbKSCheckCase(KeySym        /* sym */
     );

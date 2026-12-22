@@ -33,17 +33,17 @@ static const char *exaSymbols[] = {
     NULL
 };
 
-	if (info->useEXA) {
-	    info->exaReq.majorversion = 2;
-	    info->exaReq.minorversion = 0;
+    if (info->useEXA) {
+        info->exaReq.majorversion = 2;
+        info->exaReq.minorversion = 0;
 
-	    if (!LoadSubModule(pScrn->module, "exa", NULL, NULL, NULL,
-			       &info->exaReq, &errmaj, &errmin)) {
-		LoaderErrorMsg(NULL, "exa", errmaj, errmin);
-		return FALSE;
-	    }
-	    xf86LoaderReqSymLists(exaSymbols, NULL);
-	}
+        if (!LoadSubModule(pScrn->module, "exa", NULL, NULL, NULL,
+                   &info->exaReq, &errmaj, &errmin)) {
+        LoaderErrorMsg(NULL, "exa", errmaj, errmin);
+        return FALSE;
+        }
+        xf86LoaderReqSymLists(exaSymbols, NULL);
+    }
 
 EXA is then initialized using exaDriverAlloc and exaDriverInit.  See doxygen
 documentation for getting started there.

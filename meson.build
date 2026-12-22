@@ -580,7 +580,7 @@ inc = include_directories(
 build_xselinux = false
 if get_option('xselinux') != 'false'
     dep_selinux = dependency('libselinux', version: libselinux_req,
-			     required: get_option('xselinux') == 'true')
+                 required: get_option('xselinux') == 'true')
     dep_audit = dependency('audit', required: get_option('xselinux') == 'true')
     if get_option('xselinux') == 'true'
         build_xselinux = true

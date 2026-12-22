@@ -1082,8 +1082,8 @@ xi2mask_new_with_size(size_t nmasks, size_t size)
     XI2Mask *mask;
 
     alloc_size = sizeof(struct _XI2Mask)
-	       + nmasks * sizeof(unsigned char *)
-	       + nmasks * size;
+           + nmasks * sizeof(unsigned char *)
+           + nmasks * size;
 
     mask = calloc(1, alloc_size);
 
@@ -1098,7 +1098,7 @@ xi2mask_new_with_size(size_t nmasks, size_t size)
 
     for (i = 0; i < nmasks; i++) {
         mask->masks[i] = cursor;
-	cursor += size;
+    cursor += size;
     }
     return mask;
 }

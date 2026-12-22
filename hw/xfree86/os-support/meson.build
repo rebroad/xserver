@@ -96,7 +96,7 @@ elif host_machine.system().endswith('bsd')
         'bsd/bsd_VTsw.c',
         'bsd/bsd_bell.c',
         'bsd/bsd_init.c',
-	'shared/pm_noop.c'
+    'shared/pm_noop.c'
     ]
 
     if host_machine.cpu_family() == 'x86_64'

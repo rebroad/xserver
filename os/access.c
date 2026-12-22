@@ -191,9 +191,9 @@ SOFTWARE.
 Bool defeatAccessControl = FALSE;
 
 #define addrEqual(fam, address, length, host) \
-			 ((fam) == (host)->family &&\
-			  (length) == (host)->len &&\
-			  !memcmp (address, (host)->addr, length))
+             ((fam) == (host)->family &&\
+              (length) == (host)->len &&\
+              !memcmp (address, (host)->addr, length))
 
 static int ConvertAddr(struct sockaddr * /*saddr */ ,
                        int * /*len */ ,
@@ -224,10 +224,10 @@ typedef struct _host {
 } HOST;
 
 #define MakeHost(h,l)	(h)=malloc(sizeof *(h)+(l));\
-			if (h) { \
-			   (h)->addr=(unsigned char *) ((h) + 1);\
-			   (h)->requested = FALSE; \
-			}
+            if (h) { \
+               (h)->addr=(unsigned char *) ((h) + 1);\
+               (h)->requested = FALSE; \
+            }
 #define FreeHost(h)	free(h)
 static HOST *selfhosts = NULL;
 static HOST *validhosts = NULL;
@@ -572,8 +572,8 @@ DefineSelf(int fd)
 
 #ifdef VARIABLE_IFREQ
 #define ifr_size(p) (sizeof (struct ifreq) + \
-		     (p->ifr_addr.sa_len > sizeof (p->ifr_addr) ? \
-		      p->ifr_addr.sa_len - sizeof (p->ifr_addr) : 0))
+             (p->ifr_addr.sa_len > sizeof (p->ifr_addr) ? \
+              p->ifr_addr.sa_len - sizeof (p->ifr_addr) : 0))
 #define ifraddr_size(a) (a.sa_len)
 #else
 #define ifr_size(p) (sizeof (ifr_type))

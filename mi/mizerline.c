@@ -80,18 +80,18 @@ SOFTWARE.
     if ( !new_span && yy == current_y)\
     {\
         if (xx < spans->x)\
-	    spans->x = xx;\
-	++*widths;\
+        spans->x = xx;\
+    ++*widths;\
     }\
     else\
     {\
         ++Nspans;\
-	++spans;\
-	++widths;\
-	spans->x = xx;\
-	spans->y = yy;\
-	*widths = 1;\
-	current_y = yy;\
+    ++spans;\
+    ++widths;\
+    spans->x = xx;\
+    spans->y = yy;\
+    *widths = 1;\
+    current_y = yy;\
         new_span = FALSE;\
     }\
 }

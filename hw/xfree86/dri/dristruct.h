@@ -64,13 +64,13 @@ struct _DRIContextPrivRec {
 
 #define DRI_SCREEN_PRIV_FROM_INDEX(screenIndex) ((DRIScreenPrivPtr) \
     dixLookupPrivate(&screenInfo.screens[screenIndex]->devPrivates, \
-		     DRIScreenPrivKey))
+             DRIScreenPrivKey))
 
 #define DRI_ENT_PRIV(pScrn)  \
     ((DRIEntPrivIndex < 0) ? \
      NULL:		     \
      ((DRIEntPrivPtr)(xf86GetEntityPrivate((pScrn)->entityList[0], \
-					   DRIEntPrivIndex)->ptr)))
+                       DRIEntPrivIndex)->ptr)))
 
 typedef struct _DRIScreenPrivRec {
     Bool directRenderingSupport;

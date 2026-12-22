@@ -113,8 +113,8 @@ CheckSelectionCallback(void)
 }
 
 #define SelectionAllEvents (XFixesSetSelectionOwnerNotifyMask |\
-			    XFixesSelectionWindowDestroyNotifyMask |\
-			    XFixesSelectionClientCloseNotifyMask)
+                XFixesSelectionWindowDestroyNotifyMask |\
+                XFixesSelectionClientCloseNotifyMask)
 
 static int
 XFixesSelectSelectionInput(ClientPtr pClient,

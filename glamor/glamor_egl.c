@@ -101,15 +101,15 @@ glamor_get_flink_name(int fd, int handle, int *name)
     flink.handle = handle;
     if (ioctl(fd, DRM_IOCTL_GEM_FLINK, &flink) < 0) {
 
-	/*
-	 * Assume non-GEM kernels have names identical to the handle
-	 */
-	if (errno == ENODEV) {
-	    *name = handle;
-	    return TRUE;
-	} else {
-	    return FALSE;
-	}
+    /*
+     * Assume non-GEM kernels have names identical to the handle
+     */
+    if (errno == ENODEV) {
+        *name = handle;
+        return TRUE;
+    } else {
+        return FALSE;
+    }
     }
     *name = flink.name;
     return TRUE;
@@ -964,17 +964,17 @@ glamor_egl_init(ScrnInfoPtr scrn, int fd)
     }
 
 #define GLAMOR_CHECK_EGL_EXTENSION(EXT)  \
-	if (!epoxy_has_egl_extension(glamor_egl->display, "EGL_" #EXT)) {  \
-		ErrorF("EGL_" #EXT " required.\n");  \
-		goto error;  \
-	}
+    if (!epoxy_has_egl_extension(glamor_egl->display, "EGL_" #EXT)) {  \
+        ErrorF("EGL_" #EXT " required.\n");  \
+        goto error;  \
+    }
 
 #define GLAMOR_CHECK_EGL_EXTENSIONS(EXT1, EXT2)	 \
-	if (!epoxy_has_egl_extension(glamor_egl->display, "EGL_" #EXT1) &&  \
-	    !epoxy_has_egl_extension(glamor_egl->display, "EGL_" #EXT2)) {  \
-		ErrorF("EGL_" #EXT1 " or EGL_" #EXT2 " required.\n");  \
-		goto error;  \
-	}
+    if (!epoxy_has_egl_extension(glamor_egl->display, "EGL_" #EXT1) &&  \
+        !epoxy_has_egl_extension(glamor_egl->display, "EGL_" #EXT2)) {  \
+        ErrorF("EGL_" #EXT1 " or EGL_" #EXT2 " required.\n");  \
+        goto error;  \
+    }
 
     GLAMOR_CHECK_EGL_EXTENSION(KHR_surfaceless_context);
 

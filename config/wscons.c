@@ -42,12 +42,12 @@
 #define WSCONS_MOUSE_PREFIX "/dev/wsmouse"
 
 #define KB_OVRENC \
-	{ KB_UK,	"gb" }, \
-	{ KB_SV,	"se" }, \
-	{ KB_SG,	"ch" }, \
-	{ KB_SF,	"ch" }, \
-	{ KB_LA,	"latam" }, \
-	{ KB_CF,	"ca" }
+    { KB_UK,	"gb" }, \
+    { KB_SV,	"se" }, \
+    { KB_SG,	"ch" }, \
+    { KB_SF,	"ch" }, \
+    { KB_LA,	"latam" }, \
+    { KB_CF,	"ca" }
 
 struct nameint {
     int val;

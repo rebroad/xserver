@@ -45,12 +45,12 @@
 
 #ifdef __OpenBSD__
 #define SYSCTL_MSG "\tCheck that you have set 'machdep.allowaperture=1'\n"\
-		   "\tin /etc/sysctl.conf and reboot your machine\n" \
-		   "\trefer to xf86(4) for details"
+           "\tin /etc/sysctl.conf and reboot your machine\n" \
+           "\trefer to xf86(4) for details"
 #define SYSCTL_MSG2 \
-		"Check that you have set 'machdep.allowaperture=2'\n" \
-		"\tin /etc/sysctl.conf and reboot your machine\n" \
-		"\trefer to xf86(4) for details"
+        "Check that you have set 'machdep.allowaperture=2'\n" \
+        "\tin /etc/sysctl.conf and reboot your machine\n" \
+        "\trefer to xf86(4) for details"
 #endif
 
 /***************************************************************************/

@@ -522,34 +522,34 @@ rotate_clip(PixmapPtr pixmap, BoxPtr rect, drmModeClip *clip, Rotation rotation)
     int h = pixmap->drawable.height;
 
     if (rotation == RR_Rotate_90) {
-	/* Rotate 90 degrees counter clockwise */
+    /* Rotate 90 degrees counter clockwise */
         clip->x1 = rect->y1;
-	clip->x2 = rect->y2;
-	clip->y1 = w - rect->x2;
-	clip->y2 = w - rect->x1;
+    clip->x2 = rect->y2;
+    clip->y1 = w - rect->x2;
+    clip->y2 = w - rect->x1;
     } else if (rotation == RR_Rotate_180) {
-	/* Rotate 180 degrees */
+    /* Rotate 180 degrees */
         clip->x1 = w - rect->x2;
-	clip->x2 = w - rect->x1;
-	clip->y1 = h - rect->y2;
-	clip->y2 = h - rect->y1;
+    clip->x2 = w - rect->x1;
+    clip->y1 = h - rect->y2;
+    clip->y2 = h - rect->y1;
     } else if (rotation == RR_Rotate_270) {
-	/* Rotate 90 degrees clockwise */
+    /* Rotate 90 degrees clockwise */
         clip->x1 = h - rect->y2;
-	clip->x2 = h - rect->y1;
-	clip->y1 = rect->x1;
-	clip->y2 = rect->x2;
+    clip->x2 = h - rect->y1;
+    clip->y1 = rect->x1;
+    clip->y2 = rect->x2;
     } else {
-	clip->x1 = rect->x1;
-	clip->x2 = rect->x2;
-	clip->y1 = rect->y1;
-	clip->y2 = rect->y2;
+    clip->x1 = rect->x1;
+    clip->x2 = rect->x2;
+    clip->y1 = rect->y1;
+    clip->y2 = rect->y2;
     }
 }
 
 static int
 dispatch_dirty_region(ScrnInfoPtr scrn, xf86CrtcPtr crtc,
-		      PixmapPtr pixmap, DamagePtr damage, int fb_id)
+              PixmapPtr pixmap, DamagePtr damage, int fb_id)
 {
     modesettingPtr ms = modesettingPTR(scrn);
     RegionPtr dirty = DamageRegion(damage);
@@ -566,7 +566,7 @@ dispatch_dirty_region(ScrnInfoPtr scrn, xf86CrtcPtr crtc,
 
         /* Rotate and copy rects into clips */
         for (i = 0; i < num_cliprects; i++, rect++)
-	    rotate_clip(pixmap, rect, &clip[i], crtc->rotation);
+        rotate_clip(pixmap, rect, &clip[i], crtc->rotation);
 
         /* TODO query connector property to see if this is needed */
         ret = drmModeDirtyFB(ms->fd, fb_id, clip, num_cliprects);
@@ -602,7 +602,7 @@ dispatch_dirty(ScreenPtr pScreen)
         if (!drmmode_crtc)
             continue;
 
-	drmmode_crtc_get_fb_id(crtc, &fb_id, &x, &y);
+    drmmode_crtc_get_fb_id(crtc, &fb_id, &x, &y);
 
         ret = dispatch_dirty_region(scrn, crtc, pixmap, ms->damage, fb_id);
         if (ret == -EINVAL || ret == -ENOSYS) {
@@ -761,9 +761,9 @@ msBlockHandler_oneshot(ScreenPtr pScreen, void *pTimeout)
 
 Bool
 ms_window_has_variable_refresh(modesettingPtr ms, WindowPtr win) {
-	struct ms_vrr_priv *priv = dixLookupPrivate(&win->devPrivates, &ms->drmmode.vrrPrivateKeyRec);
+    struct ms_vrr_priv *priv = dixLookupPrivate(&win->devPrivates, &ms->drmmode.vrrPrivateKeyRec);
 
-	return priv->variable_refresh;
+    return priv->variable_refresh;
 }
 
 static void
@@ -2156,7 +2156,7 @@ CloseScreen(ScreenPtr pScreen)
             dixLookupPrivate(&pScreen->devPrivates, miPointerScreenKey);
 
         if (PointPriv->spriteFuncs == &drmmode_sprite_funcs)
-            PointPriv->spriteFuncs = ms->SpriteFuncs;        
+            PointPriv->spriteFuncs = ms->SpriteFuncs;
     }
 
     if (pScrn->vtSema) {

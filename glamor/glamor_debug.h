@@ -42,33 +42,33 @@ AbortServer(void)
 #define GLAMOR_PANIC(_format_, ...)			\
   do {							\
     LogMessageVerb(X_NONE, 0, "Glamor Fatal Error"	\
-		   " at %32s line %d: " _format_ "\n",	\
-		   __FUNCTION__, __LINE__,		\
-		   ##__VA_ARGS__ );			\
+           " at %32s line %d: " _format_ "\n",	\
+           __FUNCTION__, __LINE__,		\
+           ##__VA_ARGS__ );			\
     exit(1);                                            \
   } while(0)
 
 #define __debug_output_message(_format_, _prefix_, ...) \
   LogMessageVerb(X_NONE, 0,				\
-		 "%32s:\t" _format_ ,		\
-		 /*_prefix_,*/				\
-		 __FUNCTION__,				\
-		 ##__VA_ARGS__)
+         "%32s:\t" _format_ ,		\
+         /*_prefix_,*/				\
+         __FUNCTION__,				\
+         ##__VA_ARGS__)
 
 #define glamor_debug_output(_level_, _format_,...)	\
   do {							\
     if (glamor_debug_level >= _level_)			\
       __debug_output_message(_format_,			\
-			     "Glamor debug",		\
-			     ##__VA_ARGS__);		\
+                 "Glamor debug",		\
+                 ##__VA_ARGS__);		\
   } while(0)
 
 #define glamor_fallback(_format_,...)			\
   do {							\
     if (glamor_debug_level >= GLAMOR_DEBUG_FALLBACK)	\
       __debug_output_message(_format_,			\
-			     "Glamor fallback",		\
-			     ##__VA_ARGS__);} while(0)
+                 "Glamor fallback",		\
+                 ##__VA_ARGS__);} while(0)
 
 #define DEBUGF(str, ...)  do {} while(0)
 //#define DEBUGF(str, ...) ErrorF(str, ##__VA_ARGS__)

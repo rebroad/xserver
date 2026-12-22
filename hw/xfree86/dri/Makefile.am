@@ -11,10 +11,10 @@ AM_CFLAGS = -I$(top_srcdir)/hw/xfree86/common \
             -DHAVE_XORG_CONFIG_H \
             @DIX_CFLAGS@ @XORG_CFLAGS@
 libdri_la_SOURCES = \
-	dri.c \
-	dri.h \
-	dristruct.h \
-	sarea.h \
-	xf86dri.c
+    dri.c \
+    dri.h \
+    dristruct.h \
+    sarea.h \
+    xf86dri.c
 
 sdk_HEADERS = dri.h sarea.h dristruct.h

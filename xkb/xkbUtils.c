@@ -654,9 +654,9 @@ XkbComputeCompatState(XkbSrvInfoPtr xkbi)
     ctrls= xkbi->desc->ctrls;
 
     if (ctrls->enabled_ctrls & XkbIgnoreGroupLockMask) {
-	unsigned char grp = state->base_group+state->latched_group;
-	if (grp >= ctrls->num_groups)
-	    grp = XkbAdjustGroup(XkbCharToInt(grp), ctrls);
+    unsigned char grp = state->base_group+state->latched_group;
+    if (grp >= ctrls->num_groups)
+        grp = XkbAdjustGroup(XkbCharToInt(grp), ctrls);
         grp_mask = map->groups[grp].mask;
     }
     state->compat_grab_mods = state->grab_mods | grp_mask;

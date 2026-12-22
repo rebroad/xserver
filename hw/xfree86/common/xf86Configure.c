@@ -126,14 +126,14 @@ xf86AddBusDeviceToConfigure(const char *driver, BusType bus, void *busData,
     switch (bus) {
 #ifdef XSERVER_LIBPCIACCESS
     case BUS_PCI:
-	DevToConfig[i].pVideo = busData;
+    DevToConfig[i].pVideo = busData;
         xf86PciConfigureNewDev(busData, DevToConfig[i].pVideo,
                                &DevToConfig[i].GDev, &chipset);
         break;
 #endif
 #if (defined(__sparc__) || defined(__sparc)) && !defined(__OpenBSD__)
     case BUS_SBUS:
-	DevToConfig[i].sVideo = busData;
+    DevToConfig[i].sVideo = busData;
         xf86SbusConfigureNewDev(busData, DevToConfig[i].sVideo,
                                 &DevToConfig[i].GDev);
         break;
@@ -538,8 +538,8 @@ is_fallback(const char *s)
     int i;
 
     for (i = 0; fallback[i]; i++)
-	if (strstr(s, fallback[i]))
-	    return i;
+    if (strstr(s, fallback[i]))
+        return i;
 
     return -1;
 }
@@ -554,15 +554,15 @@ driver_sort(const void *_l, const void *_r)
 
     /* neither is a fallback, asciibetize */
     if (left == -1 && right == -1)
-	return strcmp(l, r);
+    return strcmp(l, r);
 
     /* left is a fallback, right is not */
     if (left >= 0 && right == -1)
-	return 1;
+    return 1;
 
     /* right is a fallback, left is not */
     if (right >= 0 && left == -1)
-	return -1;
+    return -1;
 
     /* both are fallbacks, decide which is worse */
     return left - right;

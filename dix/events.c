@@ -152,22 +152,22 @@ Equipment Corporation.
 #define NoSuchEvent 0x80000000  /* so doesn't match NoEventMask */
 #define StructureAndSubMask ( StructureNotifyMask | SubstructureNotifyMask )
 #define AllButtonsMask ( \
-	Button1Mask | Button2Mask | Button3Mask | Button4Mask | Button5Mask )
+    Button1Mask | Button2Mask | Button3Mask | Button4Mask | Button5Mask )
 #define MotionMask ( \
-	PointerMotionMask | Button1MotionMask | \
-	Button2MotionMask | Button3MotionMask | Button4MotionMask | \
-	Button5MotionMask | ButtonMotionMask )
+    PointerMotionMask | Button1MotionMask | \
+    Button2MotionMask | Button3MotionMask | Button4MotionMask | \
+    Button5MotionMask | ButtonMotionMask )
 #define PropagateMask ( \
-	KeyPressMask | KeyReleaseMask | ButtonPressMask | ButtonReleaseMask | \
-	MotionMask )
+    KeyPressMask | KeyReleaseMask | ButtonPressMask | ButtonReleaseMask | \
+    MotionMask )
 #define PointerGrabMask ( \
-	ButtonPressMask | ButtonReleaseMask | \
-	EnterWindowMask | LeaveWindowMask | \
-	PointerMotionHintMask | KeymapStateMask | \
-	MotionMask )
+    ButtonPressMask | ButtonReleaseMask | \
+    EnterWindowMask | LeaveWindowMask | \
+    PointerMotionHintMask | KeymapStateMask | \
+    MotionMask )
 #define AllModifiersMask ( \
-	ShiftMask | LockMask | ControlMask | Mod1Mask | Mod2Mask | \
-	Mod3Mask | Mod4Mask | Mod5Mask )
+    ShiftMask | LockMask | ControlMask | Mod1Mask | Mod2Mask | \
+    Mod3Mask | Mod4Mask | Mod5Mask )
 #define LastEventMask OwnerGrabButtonMask
 #define AllEventMasks (LastEventMask|(LastEventMask-1))
 
@@ -1607,7 +1607,7 @@ ActivatePointerGrab(DeviceIntPtr mouse, GrabPtr grab,
         ConfineCursorToWindow(mouse, grab->confineTo, FALSE, TRUE);
     }
     if (! (grabinfo->grab && oldWin == grabinfo->grab->window
-			  && oldWin == grab->window))
+              && oldWin == grab->window))
         DoEnterLeaveEvents(mouse, mouse->id, oldWin, grab->window, NotifyGrab);
     mouse->valuator->motionHintWindow = NullWindow;
     if (syncEvents.playingEvents)
@@ -1730,8 +1730,8 @@ ActivateKeyboardGrab(DeviceIntPtr keybd, GrabPtr grab, TimeStamp time,
     if (keybd->valuator)
         keybd->valuator->motionHintWindow = NullWindow;
     if (oldWin &&
-	! (grabinfo->grab && oldWin == grabinfo->grab->window
-			  && oldWin == grab->window))
+    ! (grabinfo->grab && oldWin == grabinfo->grab->window
+              && oldWin == grab->window))
         DoFocusEvents(keybd, oldWin, grab->window, NotifyGrab);
     if (syncEvents.playingEvents)
         grabinfo->grabTime = syncEvents.time;
@@ -4494,9 +4494,9 @@ FixKeyState(DeviceEvent *event, DeviceIntPtr keybd)
 }
 
 #define AtMostOneClient \
-	(SubstructureRedirectMask | ResizeRedirectMask | ButtonPressMask)
+    (SubstructureRedirectMask | ResizeRedirectMask | ButtonPressMask)
 #define ManagerMask \
-	(SubstructureRedirectMask | ResizeRedirectMask)
+    (SubstructureRedirectMask | ResizeRedirectMask)
 
 /**
  * Recalculate which events may be deliverable for the given window.

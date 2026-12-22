@@ -173,15 +173,15 @@ extern _X_EXPORT void xf86WriteMmio32Le (void *, unsigned long, unsigned int);
 #elif defined __mips__
      /* Note: sync instruction requires MIPS II instruction set */
 #define mem_barrier()		\
-	__asm__ __volatile__(		\
-		".set   push\n\t"	\
-		".set   noreorder\n\t"	\
-		".set   mips2\n\t"	\
-		"sync\n\t"		\
-		".set   pop"		\
-		: /* no output */	\
-		: /* no input */	\
-		: "memory")
+    __asm__ __volatile__(		\
+        ".set   push\n\t"	\
+        ".set   noreorder\n\t"	\
+        ".set   mips2\n\t"	\
+        "sync\n\t"		\
+        ".set   pop"		\
+        : /* no output */	\
+        : /* no input */	\
+        : "memory")
 #define write_mem_barrier() mem_barrier()
 
 #elif defined __powerpc__
@@ -1067,17 +1067,17 @@ extern _X_EXPORT void xf86SlowBCopyToBus(unsigned char *, unsigned char *, int);
 #else                           /* !__alpha__ && !__powerpc__ && !__sparc__ */
 
 #define MMIO_IN8(base, offset) \
-	*(volatile CARD8 *)(((CARD8*)(base)) + (offset))
+    *(volatile CARD8 *)(((CARD8*)(base)) + (offset))
 #define MMIO_IN16(base, offset) \
-	*(volatile CARD16 *)(void *)(((CARD8*)(base)) + (offset))
+    *(volatile CARD16 *)(void *)(((CARD8*)(base)) + (offset))
 #define MMIO_IN32(base, offset) \
-	*(volatile CARD32 *)(void *)(((CARD8*)(base)) + (offset))
+    *(volatile CARD32 *)(void *)(((CARD8*)(base)) + (offset))
 #define MMIO_OUT8(base, offset, val) \
-	*(volatile CARD8 *)(((CARD8*)(base)) + (offset)) = (val)
+    *(volatile CARD8 *)(((CARD8*)(base)) + (offset)) = (val)
 #define MMIO_OUT16(base, offset, val) \
-	*(volatile CARD16 *)(void *)(((CARD8*)(base)) + (offset)) = (val)
+    *(volatile CARD16 *)(void *)(((CARD8*)(base)) + (offset)) = (val)
 #define MMIO_OUT32(base, offset, val) \
-	*(volatile CARD32 *)(void *)(((CARD8*)(base)) + (offset)) = (val)
+    *(volatile CARD32 *)(void *)(((CARD8*)(base)) + (offset)) = (val)
 
 #endif                          /* __alpha__ */
 

@@ -28,9 +28,9 @@ DEFS = \
 	$(DEFS_GLX_WINDOWS)
 
 AM_CFLAGS = -DHAVE_XWIN_CONFIG_H $(DIX_CFLAGS) \
-            $(XWINMODULES_CFLAGS) \
-            -I$(top_srcdir) \
-            -I$(top_srcdir)/hw/xwin/
+			$(XWINMODULES_CFLAGS) \
+			-I$(top_srcdir) \
+			-I$(top_srcdir)/hw/xwin/
 
 libnativeGLthunk_la_CFLAGS = $(AM_CFLAGS) -Wno-unused-function -Wno-missing-prototypes -Wno-missing-declarations
 libnativeGLthunk_la_LDFLAGS = -shared -no-undefined -avoid-version -lopengl32 -export-symbols generated_gl_thunks.def

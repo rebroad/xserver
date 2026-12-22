@@ -59,8 +59,8 @@ static RESTYPE RT_XKBCLIENT;
     int why;\
     int tmprc = lf(&(dev), id, client, access_mode, &why);\
     if (tmprc != Success) {\
-	client->errorValue = _XkbErrCode2(why, id);\
-	return tmprc;\
+    client->errorValue = _XkbErrCode2(why, id);\
+    return tmprc;\
     }\
 }
 
@@ -74,83 +74,83 @@ static RESTYPE RT_XKBCLIENT;
     CHK_DEVICE(dev, id, client, mode, _XkbLookupAnyDevice)
 
 #define	CHK_ATOM_ONLY2(a,ev,er) {\
-	if (((a)==None)||(!ValidAtom((a)))) {\
-	    (ev)= (XID)(a);\
-	    return er;\
-	}\
+    if (((a)==None)||(!ValidAtom((a)))) {\
+        (ev)= (XID)(a);\
+        return er;\
+    }\
 }
 #define	CHK_ATOM_ONLY(a) \
-	CHK_ATOM_ONLY2(a,client->errorValue,BadAtom)
+    CHK_ATOM_ONLY2(a,client->errorValue,BadAtom)
 
 #define	CHK_ATOM_OR_NONE3(a,ev,er,ret) {\
-	if (((a)!=None)&&(!ValidAtom((a)))) {\
-	    (ev)= (XID)(a);\
-	    (er)= BadAtom;\
-	    return ret;\
-	}\
+    if (((a)!=None)&&(!ValidAtom((a)))) {\
+        (ev)= (XID)(a);\
+        (er)= BadAtom;\
+        return ret;\
+    }\
 }
 #define	CHK_ATOM_OR_NONE2(a,ev,er) {\
-	if (((a)!=None)&&(!ValidAtom((a)))) {\
-	    (ev)= (XID)(a);\
-	    return er;\
-	}\
+    if (((a)!=None)&&(!ValidAtom((a)))) {\
+        (ev)= (XID)(a);\
+        return er;\
+    }\
 }
 #define	CHK_ATOM_OR_NONE(a) \
-	CHK_ATOM_OR_NONE2(a,client->errorValue,BadAtom)
+    CHK_ATOM_OR_NONE2(a,client->errorValue,BadAtom)
 
 #define	CHK_MASK_LEGAL3(err,mask,legal,ev,er,ret)	{\
-	if ((mask)&(~(legal))) { \
-	    (ev)= _XkbErrCode2((err),((mask)&(~(legal))));\
-	    (er)= BadValue;\
-	    return ret;\
-	}\
+    if ((mask)&(~(legal))) { \
+        (ev)= _XkbErrCode2((err),((mask)&(~(legal))));\
+        (er)= BadValue;\
+        return ret;\
+    }\
 }
 #define	CHK_MASK_LEGAL2(err,mask,legal,ev,er)	{\
-	if ((mask)&(~(legal))) { \
-	    (ev)= _XkbErrCode2((err),((mask)&(~(legal))));\
-	    return er;\
-	}\
+    if ((mask)&(~(legal))) { \
+        (ev)= _XkbErrCode2((err),((mask)&(~(legal))));\
+        return er;\
+    }\
 }
 #define	CHK_MASK_LEGAL(err,mask,legal) \
-	CHK_MASK_LEGAL2(err,mask,legal,client->errorValue,BadValue)
+    CHK_MASK_LEGAL2(err,mask,legal,client->errorValue,BadValue)
 
 #define	CHK_MASK_MATCH(err,affect,value) {\
-	if ((value)&(~(affect))) { \
-	    client->errorValue= _XkbErrCode2((err),((value)&(~(affect))));\
-	    return BadMatch;\
-	}\
+    if ((value)&(~(affect))) { \
+        client->errorValue= _XkbErrCode2((err),((value)&(~(affect))));\
+        return BadMatch;\
+    }\
 }
 #define	CHK_MASK_OVERLAP(err,m1,m2) {\
-	if ((m1)&(m2)) { \
-	    client->errorValue= _XkbErrCode2((err),((m1)&(m2)));\
-	    return BadMatch;\
-	}\
+    if ((m1)&(m2)) { \
+        client->errorValue= _XkbErrCode2((err),((m1)&(m2)));\
+        return BadMatch;\
+    }\
 }
 #define	CHK_KEY_RANGE2(err,first,num,x,ev,er) {\
-	if (((unsigned)(first)+(num)-1)>(x)->max_key_code) {\
-	    (ev)=_XkbErrCode4(err,(first),(num),(x)->max_key_code);\
-	    return er;\
-	}\
-	else if ( (first)<(x)->min_key_code ) {\
-	    (ev)=_XkbErrCode3(err+1,(first),xkb->min_key_code);\
-	    return er;\
-	}\
+    if (((unsigned)(first)+(num)-1)>(x)->max_key_code) {\
+        (ev)=_XkbErrCode4(err,(first),(num),(x)->max_key_code);\
+        return er;\
+    }\
+    else if ( (first)<(x)->min_key_code ) {\
+        (ev)=_XkbErrCode3(err+1,(first),xkb->min_key_code);\
+        return er;\
+    }\
 }
 #define	CHK_KEY_RANGE(err,first,num,x)  \
-	CHK_KEY_RANGE2(err,first,num,x,client->errorValue,BadValue)
+    CHK_KEY_RANGE2(err,first,num,x,client->errorValue,BadValue)
 
 #define	CHK_REQ_KEY_RANGE2(err,first,num,r,ev,er) {\
-	if (((unsigned)(first)+(num)-1)>(r)->maxKeyCode) {\
-	    (ev)=_XkbErrCode4(err,(first),(num),(r)->maxKeyCode);\
-	    return er;\
-	}\
-	else if ( (first)<(r)->minKeyCode ) {\
-	    (ev)=_XkbErrCode3(err+1,(first),(r)->minKeyCode);\
-	    return er;\
-	}\
+    if (((unsigned)(first)+(num)-1)>(r)->maxKeyCode) {\
+        (ev)=_XkbErrCode4(err,(first),(num),(r)->maxKeyCode);\
+        return er;\
+    }\
+    else if ( (first)<(r)->minKeyCode ) {\
+        (ev)=_XkbErrCode3(err+1,(first),(r)->minKeyCode);\
+        return er;\
+    }\
 }
 #define	CHK_REQ_KEY_RANGE(err,first,num,r)  \
-	CHK_REQ_KEY_RANGE2(err,first,num,r,client->errorValue,BadValue)
+    CHK_REQ_KEY_RANGE2(err,first,num,r,client->errorValue,BadValue)
 
 static Bool
 _XkbCheckRequestBounds(ClientPtr client, void *stuff, void *from, void *to) {
@@ -2433,7 +2433,7 @@ _XkbSetMapCheckLength(xkbSetMapReq *req)
     }
     /* actions */
     if (req->present & XkbKeyActionsMask) {
-        _add_check_len(req->totalActs * sz_xkbActionWireDesc 
+        _add_check_len(req->totalActs * sz_xkbActionWireDesc
                        + XkbPaddedSize(req->nKeyActs));
     }
     /* behaviours */
@@ -2515,9 +2515,9 @@ _XkbSetMapChecks(ClientPtr client, DeviceIntPtr dev, xkbSetMapReq * req,
      * regardless of client-side flags */
 
     if (!CheckKeyTypes(client, xkb, req, (xkbKeyTypeWireDesc **) &values,
-		       &nTypes, mapWidths, doswap)) {
-	    client->errorValue = nTypes;
-	    return BadValue;
+               &nTypes, mapWidths, doswap)) {
+        client->errorValue = nTypes;
+        return BadValue;
     }
 
     map = &xkb->map->key_sym_map[xkb->min_key_code];
@@ -6832,7 +6832,7 @@ _XkbSetDeviceInfo(ClientPtr client, DeviceIntPtr dev,
     ed.deviceID = dev->id;
     wire = (char *) &stuff[1];
     if (stuff->change & XkbXI_ButtonActionsMask) {
-	int nBtns, sz, i;
+    int nBtns, sz, i;
         XkbAction *acts;
         DeviceIntPtr kbd;
 

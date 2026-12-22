@@ -619,26 +619,26 @@ typedef struct _ExaDriver {
     Bool (*PixmapIsOffscreen) (PixmapPtr pPix);
 
         /** @name PrepareAccess() and FinishAccess() indices
-	 * @{
-	 */
+     * @{
+     */
         /**
-	 * EXA_PREPARE_DEST is the index for a pixmap that may be drawn to or
-	 * read from.
-	 */
+     * EXA_PREPARE_DEST is the index for a pixmap that may be drawn to or
+     * read from.
+     */
 #define EXA_PREPARE_DEST	0
         /**
-	 * EXA_PREPARE_SRC is the index for a pixmap that may be read from
-	 */
+     * EXA_PREPARE_SRC is the index for a pixmap that may be read from
+     */
 #define EXA_PREPARE_SRC		1
         /**
-	 * EXA_PREPARE_SRC is the index for a second pixmap that may be read
-	 * from.
-	 */
+     * EXA_PREPARE_SRC is the index for a second pixmap that may be read
+     * from.
+     */
 #define EXA_PREPARE_MASK	2
         /**
-	 * EXA_PREPARE_AUX* are additional indices for other purposes, e.g.
-	 * separate alpha maps with Composite operations.
-	 */
+     * EXA_PREPARE_AUX* are additional indices for other purposes, e.g.
+     * separate alpha maps with Composite operations.
+     */
 #define EXA_PREPARE_AUX_DEST	3
 #define EXA_PREPARE_AUX_SRC	4
 #define EXA_PREPARE_AUX_MASK	5
@@ -814,7 +814,7 @@ extern _X_EXPORT CARD32
  * pixel values for pDrawable.
  */
 #define EXA_PM_IS_SOLID(_pDrawable, _pm) \
-	(((_pm) & FbFullMask((_pDrawable)->depth)) == \
-	 FbFullMask((_pDrawable)->depth))
+    (((_pm) & FbFullMask((_pDrawable)->depth)) == \
+     FbFullMask((_pDrawable)->depth))
 
 #endif                          /* EXA_H */

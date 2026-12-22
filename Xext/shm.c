@@ -132,7 +132,7 @@ static ShmFuncs fbFuncs = { fbShmCreatePixmap, NULL };
     tmprc = dixLookupResourceByType((void **)&(shmdesc), shmseg, ShmSegType, \
                                     client, DixReadAccess); \
     if (tmprc != Success) \
-	return tmprc; \
+    return tmprc; \
 }
 
 #define VERIFY_SHMPTR(shmseg,offset,needwrite,shmdesc,client) \
@@ -140,18 +140,18 @@ static ShmFuncs fbFuncs = { fbShmCreatePixmap, NULL };
     VERIFY_SHMSEG(shmseg, shmdesc, client); \
     if ((offset & 3) || (offset > shmdesc->size)) \
     { \
-	client->errorValue = offset; \
-	return BadValue; \
+    client->errorValue = offset; \
+    return BadValue; \
     } \
     if (needwrite && !shmdesc->writable) \
-	return BadAccess; \
+    return BadAccess; \
 }
 
 #define VERIFY_SHMSIZE(shmdesc,offset,len,client) \
 { \
     if ((offset + len) > shmdesc->size) \
     { \
-	return BadAccess; \
+    return BadAccess; \
     } \
 }
 
@@ -262,7 +262,7 @@ ShmDestroyPixmap(PixmapPtr pPixmap)
     pScreen->DestroyPixmap = ShmDestroyPixmap;
 
     if (shmdesc)
-	ShmDetachSegment(shmdesc, 0);
+    ShmDetachSegment(shmdesc, 0);
 
     return ret;
 }

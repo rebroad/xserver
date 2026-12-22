@@ -29,13 +29,13 @@
 
 #define InitializeShifts(sx,dx,ls,rs) { \
     if (sx != dx) { \
-	if (sx > dx) { \
-	    ls = sx - dx; \
-	    rs = FB_UNIT - ls; \
-	} else { \
-	    rs = dx - sx; \
-	    ls = FB_UNIT - rs; \
-	} \
+    if (sx > dx) { \
+        ls = sx - dx; \
+        rs = FB_UNIT - ls; \
+    } else { \
+        rs = dx - sx; \
+        ls = FB_UNIT - rs; \
+    } \
     } \
 }
 

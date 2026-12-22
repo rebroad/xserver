@@ -47,7 +47,7 @@ from The Open Group.
 
 Copyright 1987 by Digital Equipment Corporation, Maynard, Massachusetts,
 
-			All Rights Reserved
+            All Rights Reserved
 
 Permission to use, copy, modify, and distribute this software and its
 documentation for any purpose and without fee is hereby granted,
@@ -163,13 +163,13 @@ int screenIsSaved = SCREEN_SAVER_OFF;
 static Bool TileScreenSaver(ScreenPtr pScreen, int kind);
 
 #define INPUTONLY_LEGAL_MASK (CWWinGravity | CWEventMask | \
-			      CWDontPropagate | CWOverrideRedirect | CWCursor )
+                  CWDontPropagate | CWOverrideRedirect | CWCursor )
 
 #define BOXES_OVERLAP(b1, b2) \
       (!( ((b1)->x2 <= (b2)->x1)  || \
-	( ((b1)->x1 >= (b2)->x2)) || \
-	( ((b1)->y2 <= (b2)->y1)) || \
-	( ((b1)->y1 >= (b2)->y2)) ) )
+    ( ((b1)->x1 >= (b2)->x2)) || \
+    ( ((b1)->y2 <= (b2)->y1)) || \
+    ( ((b1)->y1 >= (b2)->y2)) ) )
 
 #define RedirectSend(pWin) \
     ((pWin->eventMask|wOtherEventMasks(pWin)) & SubstructureRedirectMask)
@@ -1902,24 +1902,24 @@ ResizeChildrenWinSize(WindowPtr pWin, int dx, int dy, int dw, int dh)
 }
 
 #define GET_INT16(m, f) \
-	if (m & mask) \
-	  { \
-	     f = (INT16) *pVlist;\
-	    pVlist++; \
-	 }
+    if (m & mask) \
+      { \
+         f = (INT16) *pVlist;\
+        pVlist++; \
+     }
 #define GET_CARD16(m, f) \
-	if (m & mask) \
-	 { \
-	    f = (CARD16) *pVlist;\
-	    pVlist++;\
-	 }
+    if (m & mask) \
+     { \
+        f = (CARD16) *pVlist;\
+        pVlist++;\
+     }
 
 #define GET_CARD8(m, f) \
-	if (m & mask) \
-	 { \
-	    f = (CARD8) *pVlist;\
-	    pVlist++;\
-	 }
+    if (m & mask) \
+     { \
+        f = (CARD8) *pVlist;\
+        pVlist++;\
+     }
 
 #define ChangeMask ((Mask)(CWX | CWY | CWWidth | CWHeight))
 
@@ -3681,9 +3681,9 @@ SetRootClip(ScreenPtr pScreen, int enable)
          */
         RegionBreak(&pWin->clipList);
 
-	/* For INPUT_ONLY, empty the borderClip so no rendering will ever
-	 * be attempted to the screen pixmap (only redirected windows),
-	 * but we keep borderSize as full regardless. */
+    /* For INPUT_ONLY, empty the borderClip so no rendering will ever
+     * be attempted to the screen pixmap (only redirected windows),
+     * but we keep borderSize as full regardless. */
         if (WasViewable && mode == ROOT_CLIP_FULL)
             RegionReset(&pWin->borderClip, &box);
         else

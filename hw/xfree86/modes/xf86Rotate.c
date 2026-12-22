@@ -314,9 +314,9 @@ xf86CrtcFitsScreen(xf86CrtcPtr crtc, struct pict_f_transform *crtc_to_fb)
      * presumably doing load detect
      */
     if (pScrn->is_gpu) {
-	ScreenPtr pScreen = xf86ScrnToScreen(pScrn);
-	if (pScreen->current_primary)
-	    pScrn = xf86ScreenToScrn(pScreen->current_primary);
+    ScreenPtr pScreen = xf86ScrnToScreen(pScrn);
+    if (pScreen->current_primary)
+        pScrn = xf86ScreenToScrn(pScreen->current_primary);
     }
 
     if (pScrn->virtualX == 0 || pScrn->virtualY == 0)

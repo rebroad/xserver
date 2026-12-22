@@ -718,6 +718,6 @@ xf86VTOwner(void)
 {
     /* at system startup xf86Screens[0] won't be set - but we will own the VT */
     if (xf86NumScreens == 0)
-	return TRUE;
+    return TRUE;
     return xf86Screens[0]->vtSema;
 }

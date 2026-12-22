@@ -312,10 +312,10 @@ bswap_64(uint64_t x)
 }
 
 #define swapll(x) do { \
-		if (sizeof(*(x)) != 8) \
-			wrong_size(); \
-		*(x) = bswap_64(*(x));          \
-	} while (0)
+        if (sizeof(*(x)) != 8) \
+            wrong_size(); \
+        *(x) = bswap_64(*(x));          \
+    } while (0)
 
 static inline uint32_t
 bswap_32(uint32_t x)
@@ -356,10 +356,10 @@ checked_int64_subtract(int64_t *out, int64_t a, int64_t b)
 }
 
 #define swapl(x) do { \
-		if (sizeof(*(x)) != 4) \
-			wrong_size(); \
-		*(x) = bswap_32(*(x)); \
-	} while (0)
+        if (sizeof(*(x)) != 4) \
+            wrong_size(); \
+        *(x) = bswap_32(*(x)); \
+    } while (0)
 
 static inline uint16_t
 bswap_16(uint16_t x)
@@ -369,24 +369,24 @@ bswap_16(uint16_t x)
 }
 
 #define swaps(x) do { \
-		if (sizeof(*(x)) != 2) \
-			wrong_size(); \
-		*(x) = bswap_16(*(x)); \
-	} while (0)
+        if (sizeof(*(x)) != 2) \
+            wrong_size(); \
+        *(x) = bswap_16(*(x)); \
+    } while (0)
 
 /* copy 32-bit value from src to dst byteswapping on the way */
 #define cpswapl(src, dst) do { \
-		if (sizeof((src)) != 4 || sizeof((dst)) != 4) \
-			wrong_size(); \
-		(dst) = bswap_32((src)); \
-	} while (0)
+        if (sizeof((src)) != 4 || sizeof((dst)) != 4) \
+            wrong_size(); \
+        (dst) = bswap_32((src)); \
+    } while (0)
 
 /* copy short from src to dst byteswapping on the way */
 #define cpswaps(src, dst) do { \
-		if (sizeof((src)) != 2 || sizeof((dst)) != 2) \
-			wrong_size(); \
-		(dst) = bswap_16((src)); \
-	} while (0)
+        if (sizeof((src)) != 2 || sizeof((dst)) != 2) \
+            wrong_size(); \
+        (dst) = bswap_16((src)); \
+    } while (0)
 
 extern _X_EXPORT void SwapLongs(CARD32 *list, unsigned long count);
 

@@ -253,7 +253,7 @@ ProcRRCreateLease(ClientPtr client)
     for (c = 0; c < stuff->nCrtcs; c++) {
         RRCrtcPtr crtc;
 
-	rc = dixLookupResourceByType((void **)&crtc, crtcIds[c],
+    rc = dixLookupResourceByType((void **)&crtc, crtcIds[c],
                                      RRCrtcType, client, DixSetAttrAccess);
 
         if (rc != Success) {
@@ -275,7 +275,7 @@ ProcRRCreateLease(ClientPtr client)
     for (o = 0; o < stuff->nOutputs; o++) {
         RROutputPtr output;
 
-	rc = dixLookupResourceByType((void **)&output, outputIds[o],
+    rc = dixLookupResourceByType((void **)&output, outputIds[o],
                                      RROutputType, client, DixSetAttrAccess);
         if (rc != Success) {
             client->errorValue = outputIds[o];

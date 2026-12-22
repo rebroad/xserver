@@ -192,9 +192,9 @@ if (!(pReg)->data || (((pReg)->data->numRects + (n)) > (pReg)->data->size)) \
 {									\
     if (!(pReg)->data || ((pReg)->data->numRects == (pReg)->data->size))\
     {									\
-	if (!RegionRectAlloc(pReg, 1))					\
-	    return FALSE;						\
-	pNextRect = RegionTop(pReg);					\
+    if (!RegionRectAlloc(pReg, 1))					\
+        return FALSE;						\
+    pNextRect = RegionTop(pReg);					\
     }									\
     ADDRECT(pNextRect,nx1,ny1,nx2,ny2);					\
     pReg->data->numRects++;						\
@@ -209,8 +209,8 @@ if (((numRects) < ((reg)->data->size >> 1)) && ((reg)->data->size > 50)) \
         (NewSize > 0) ? realloc((reg)->data, NewSize) : NULL ;		 \
     if (NewData)							 \
     {									 \
-	NewData->size = (numRects);					 \
-	(reg)->data = NewData;						 \
+    NewData->size = (numRects);					 \
+    (reg)->data = NewData;						 \
     }									 \
 }
 
@@ -465,9 +465,9 @@ RegionCoalesce(RegionPtr pReg,  /* Region to coalesce                */
 
 #define Coalesce(newReg, prevBand, curBand)				\
     if (curBand - prevBand == newReg->data->numRects - curBand) {	\
-	prevBand = RegionCoalesce(newReg, prevBand, curBand);		\
+    prevBand = RegionCoalesce(newReg, prevBand, curBand);		\
     } else {								\
-	prevBand = curBand;						\
+    prevBand = curBand;						\
     }
 
 /*-
@@ -516,7 +516,7 @@ RegionAppendNonO(RegionPtr pReg, BoxPtr r, BoxPtr rEnd, int y1, int y2)
     ry1 = r->y1;					    \
     rBandEnd = r+1;					    \
     while ((rBandEnd != rEnd) && (rBandEnd->y1 == ry1)) {   \
-	rBandEnd++;					    \
+    rBandEnd++;					    \
     }							    \
 }
 
@@ -524,10 +524,10 @@ RegionAppendNonO(RegionPtr pReg, BoxPtr r, BoxPtr rEnd, int y1, int y2)
 {									\
     int newRects;							\
     if ((newRects = rEnd - r)) {					\
-	RECTALLOC(newReg, newRects);					\
-	memmove((char *)RegionTop(newReg),(char *)r, 			\
+    RECTALLOC(newReg, newRects);					\
+    memmove((char *)RegionTop(newReg),(char *)r, 			\
               newRects * sizeof(BoxRec));				\
-	newReg->data->numRects += newRects;				\
+    newReg->data->numRects += newRects;				\
     }									\
 }
 
@@ -861,14 +861,14 @@ RegionSetExtents(RegionPtr pReg)
 #define MERGERECT(r)						\
 {								\
     if (r->x1 <= x2) {						\
-	/* Merge with current rectangle */			\
-	if (r->x1 < x2) *pOverlap = TRUE;				\
-	if (x2 < r->x2) x2 = r->x2;				\
+    /* Merge with current rectangle */			\
+    if (r->x1 < x2) *pOverlap = TRUE;				\
+    if (x2 < r->x2) x2 = r->x2;				\
     } else {							\
-	/* Add current rectangle, start new one */		\
-	NEWRECT(pReg, pNextRect, x1, y1, x2, y2);		\
-	x1 = r->x1;						\
-	x2 = r->x2;						\
+    /* Add current rectangle, start new one */		\
+    NEWRECT(pReg, pNextRect, x1, y1, x2, y2);		\
+    x1 = r->x1;						\
+    x2 = r->x2;						\
     }								\
     r++;							\
 }

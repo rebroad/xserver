@@ -308,8 +308,8 @@ xorg_list_is_empty(struct xorg_list *head)
 #define xorg_list_for_each_entry(pos, head, member)			\
     for (pos = NULL,                                                    \
          pos = __container_of((head)->next, pos, member);		\
-	 &pos->member != (head);					\
-	 pos = __container_of(pos->member.next, pos, member))
+     &pos->member != (head);					\
+     pos = __container_of(pos->member.next, pos, member))
 
 /**
  * Loop through the list, keeping a backup pointer to the element. This
@@ -321,9 +321,9 @@ xorg_list_is_empty(struct xorg_list *head)
 #define xorg_list_for_each_entry_safe(pos, tmp, head, member)		\
     for (pos = NULL,                                                    \
          pos = __container_of((head)->next, pos, member),		\
-	 tmp = __container_of(pos->member.next, pos, member);		\
-	 &pos->member != (head);					\
-	 pos = tmp, tmp = __container_of(pos->member.next, tmp, member))
+     tmp = __container_of(pos->member.next, pos, member);		\
+     &pos->member != (head);					\
+     pos = tmp, tmp = __container_of(pos->member.next, tmp, member))
 
 /* NULL-Terminated List Interface
  *
@@ -352,7 +352,7 @@ xorg_list_is_empty(struct xorg_list *head)
  * @param member Member name of the field pointing to next struct
  */
 #define nt_list_init(_list, _member) \
-	(_list)->_member = NULL
+    (_list)->_member = NULL
 
 /**
  * Returns the next element in the list or NULL on termination.
@@ -368,7 +368,7 @@ xorg_list_is_empty(struct xorg_list *head)
  * @param member Member name of the field pointing to next struct.
  */
 #define nt_list_next(_list, _member) \
-	(_list)->_member
+    (_list)->_member
 
 /**
  * Iterate through each element in the list.
@@ -384,7 +384,7 @@ xorg_list_is_empty(struct xorg_list *head)
  * @param member Member name of the field pointing to next struct.
  */
 #define nt_list_for_each_entry(_entry, _list, _member)			\
-	for (_entry = _list; _entry; _entry = (_entry)->_member)
+    for (_entry = _list; _entry; _entry = (_entry)->_member)
 
 /**
  * Iterate through each element in the list, keeping a backup pointer to the
@@ -399,9 +399,9 @@ xorg_list_is_empty(struct xorg_list *head)
  * @param member Member name of the field pointing to next struct.
  */
 #define nt_list_for_each_entry_safe(_entry, _tmp, _list, _member)	\
-	for (_entry = _list, _tmp = (_entry) ? (_entry)->_member : NULL;\
-		_entry;							\
-		_entry = _tmp, _tmp = (_tmp) ? (_tmp)->_member: NULL)
+    for (_entry = _list, _tmp = (_entry) ? (_entry)->_member : NULL;\
+        _entry;							\
+        _entry = _tmp, _tmp = (_tmp) ? (_tmp)->_member: NULL)
 
 /**
  * Append the element to the end of the list. This macro may be used to
@@ -423,9 +423,9 @@ xorg_list_is_empty(struct xorg_list *head)
  */
 #define nt_list_append(_entry, _list, _type, _member)		        \
     do {								\
-	_type *__iterator = _list;					\
-	while (__iterator->_member) { __iterator = __iterator->_member;}\
-	__iterator->_member = _entry;					\
+    _type *__iterator = _list;					\
+    while (__iterator->_member) { __iterator = __iterator->_member;}\
+    __iterator->_member = _entry;					\
     } while (0)
 
 /**
@@ -447,8 +447,8 @@ xorg_list_is_empty(struct xorg_list *head)
  */
 #define nt_list_insert(_entry, _list, _type, _member)			\
     do {								\
-	nt_list_append((_list)->_member, _entry, _type, _member);	\
-	(_list)->_member = _entry;					\
+    nt_list_append((_list)->_member, _entry, _type, _member);	\
+    (_list)->_member = _entry;					\
     } while (0)
 
 /**
@@ -467,20 +467,20 @@ xorg_list_is_empty(struct xorg_list *head)
  * @param member Member name of the field pointing to the next entry
  */
 #define nt_list_del(_entry, _list, _type, _member)		\
-	do {							\
-		_type *__e = _entry;				\
-		if (__e == NULL || _list == NULL) break;        \
-		if ((_list) == __e) {				\
-		    _list = __e->_member;			\
-		} else {					\
-		    _type *__prev = _list;			\
-		    while (__prev->_member && __prev->_member != __e)	\
-			__prev = nt_list_next(__prev, _member);	\
-		    if (__prev->_member)			\
-			__prev->_member = __e->_member;		\
-		}						\
-		nt_list_init(__e, _member);			\
-	} while(0)
+    do {							\
+        _type *__e = _entry;				\
+        if (__e == NULL || _list == NULL) break;        \
+        if ((_list) == __e) {				\
+            _list = __e->_member;			\
+        } else {					\
+            _type *__prev = _list;			\
+            while (__prev->_member && __prev->_member != __e)	\
+            __prev = nt_list_next(__prev, _member);	\
+            if (__prev->_member)			\
+            __prev->_member = __e->_member;		\
+        }						\
+        nt_list_init(__e, _member);			\
+    } while(0)
 
 /**
  * DO NOT USE THIS.

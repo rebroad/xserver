@@ -67,7 +67,7 @@ extern _X_EXPORT void AssignTypeAndName(DeviceIntPtr dev,
 extern _X_EXPORT int CountBits(const uint8_t * mask, int len);
 
 #define SameClient(obj,client) \
-	(CLIENT_BITS((obj)->resource) == (client)->clientAsMask)
+    (CLIENT_BITS((obj)->resource) == (client)->clientAsMask)
 
 #define EMASKSIZE	(MAXDEVICES + 2)
 

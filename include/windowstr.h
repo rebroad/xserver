@@ -64,8 +64,8 @@ SOFTWARE.
 
 #define SameBackground(as, a, bs, b)				\
     ((as) == (bs) && ((as) == None ||				\
-		      (as) == ParentRelative ||			\
- 		      SamePixUnion(a,b,as == BackgroundPixel)))
+              (as) == ParentRelative ||			\
+              SamePixUnion(a,b,as == BackgroundPixel)))
 
 #define SameBorder(as, a, bs, b)				\
     EqualPixUnion(as, a, bs, b)
@@ -175,11 +175,11 @@ typedef struct _Window {
 extern _X_EXPORT Mask DontPropagateMasks[];
 
 #define wTrackParent(w,field)	((w)->optional ? \
-				    (w)->optional->field \
- 				 : FindWindowWithOptional(w)->optional->field)
+                    (w)->optional->field \
+                 : FindWindowWithOptional(w)->optional->field)
 #define wUseDefault(w,field,def)	((w)->optional ? \
-				    (w)->optional->field \
-				 : def)
+                    (w)->optional->field \
+                 : def)
 
 #define wVisual(w)		wTrackParent(w, visual)
 #define wCursor(w)		((w)->cursorIsNone ? None : wTrackParent(w, cursor))

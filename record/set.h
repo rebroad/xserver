@@ -27,9 +27,9 @@ from The Open Group.
 */
 
 /*
-	  A Set Abstract Data Type (ADT) for the RECORD Extension
-			   David P. Wiggins
-			       7/25/95
+      A Set Abstract Data Type (ADT) for the RECORD Extension
+               David P. Wiggins
+                   7/25/95
 
     The RECORD extension server code needs to maintain sets of numbers
     that designate protocol message types.  In most cases the interval of
@@ -99,7 +99,7 @@ int RecordSetMemoryRequirements(RecordSetInterval * /*pIntervals */ ,
     );
 
 #define RecordDestroySet(_pSet) \
-	/* void */ (*_pSet->ops->DestroySet)(/* RecordSetPtr */ _pSet)
+    /* void */ (*_pSet->ops->DestroySet)(/* RecordSetPtr */ _pSet)
 /*
     RecordDestroySet frees all resources used by _pSet.  _pSet should not be
     used after it is destroyed.
@@ -107,7 +107,7 @@ int RecordSetMemoryRequirements(RecordSetInterval * /*pIntervals */ ,
 
 #define RecordIsMemberOfSet(_pSet, _m) \
   /* unsigned long */ (*_pSet->ops->IsMemberOfSet)(/* RecordSetPtr */ _pSet, \
-						   /* int */ _m)
+                           /* int */ _m)
 /*
     RecordIsMemberOfSet returns a non-zero value if _m is a member of
     _pSet, else it returns zero.
@@ -115,7 +115,7 @@ int RecordSetMemoryRequirements(RecordSetInterval * /*pIntervals */ ,
 
 #define RecordIterateSet(_pSet, _pIter, _interval) \
  /* RecordSetIteratePtr */ (*_pSet->ops->IterateSet)(/* RecordSetPtr */ _pSet,\
-	/* RecordSetIteratePtr */ _pIter, /* RecordSetInterval */ _interval)
+    /* RecordSetIteratePtr */ _pIter, /* RecordSetInterval */ _interval)
 /*
     RecordIterateSet returns successive intervals of members of _pSet.  If
     _pIter is NULL, the first interval of set members is copied into _interval.
@@ -127,9 +127,9 @@ int RecordSetMemoryRequirements(RecordSetInterval * /*pIntervals */ ,
     by RecordIterateSet may not match the list of intervals that were passed
     in RecordCreateSet.  Typical usage:
 
-	pIter = NULL;
-	while (pIter = RecordIterateSet(pSet, pIter, &interval))
-	{
-	    process interval;
-	}
+    pIter = NULL;
+    while (pIter = RecordIterateSet(pSet, pIter, &interval))
+    {
+        process interval;
+    }
 */

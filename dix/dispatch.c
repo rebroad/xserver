@@ -493,9 +493,9 @@ Dispatch(void)
             continue;
 
        /*****************
-	*  Handle events in round robin fashion, doing input between
-	*  each round
-	*****************/
+    *  Handle events in round robin fashion, doing input between
+    *  each round
+    *****************/
 
         if (!dispatchException && clients_are_ready()) {
             client = SmartScheduleClient();
@@ -3661,11 +3661,11 @@ ProcInitialConnection(ClientPtr client)
     prefix = (xConnClientPrefix *) ((char *)stuff + sz_xReq);
     order = prefix->byteOrder;
     if (order != 'l' && order != 'B' && order != 'r' && order != 'R')
-	return client->noClientException = -1;
+    return client->noClientException = -1;
     if (((*(char *) &whichbyte) && (order == 'B' || order == 'R')) ||
-	(!(*(char *) &whichbyte) && (order == 'l' || order == 'r'))) {
-	client->swapped = TRUE;
-	SwapConnClientPrefix(prefix);
+    (!(*(char *) &whichbyte) && (order == 'l' || order == 'r'))) {
+    client->swapped = TRUE;
+    SwapConnClientPrefix(prefix);
     }
     stuff->reqType = 2;
     stuff->length += bytes_to_int32(prefix->nbytesAuthProto) +
@@ -3674,7 +3674,7 @@ ProcInitialConnection(ClientPtr client)
         swaps(&stuff->length);
     }
     if (order == 'r' || order == 'R') {
-	client->local = FALSE;
+    client->local = FALSE;
     }
     ResetCurrentRequest(client);
     return Success;
@@ -3756,7 +3756,7 @@ SendConnSetup(ClientPtr client, const char *reason)
     else {
         WriteToClient(client, sizeof(xConnSetupPrefix), lconnSetupPrefix);
         WriteToClient(client, (int) (lconnSetupPrefix->length << 2),
-		      lConnectionInfo);
+              lConnectionInfo);
     }
     client->clientState = ClientStateRunning;
     if (ClientStateCallback) {
@@ -3900,10 +3900,10 @@ static int indexForScanlinePad[65] = {
 };
 
 /*
-	grow the array of screenRecs if necessary.
-	call the device-supplied initialization procedure
+    grow the array of screenRecs if necessary.
+    call the device-supplied initialization procedure
 with its screen number, a pointer to its ScreenRec, argc, and argv.
-	return the number of successfully installed screens.
+    return the number of successfully installed screens.
 
 */
 

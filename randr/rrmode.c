@@ -317,7 +317,7 @@ ProcRRCreateMode(ClientPtr client)
         .sequenceNumber = client->sequence,
         .length = 0,
         .mode = mode->mode.id
-	};
+    };
     if (client->swapped) {
         swaps(&rep.sequenceNumber);
         swapl(&rep.length);

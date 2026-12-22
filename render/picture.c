@@ -845,7 +845,7 @@ createSourcePicture(void)
     pPicture = dixAllocateScreenObjectWithPrivates(NULL, PictureRec,
                                                    PRIVATE_PICTURE);
     if (!pPicture)
-	return 0;
+    return 0;
 
     pPicture->pDrawable = 0;
     pPicture->pFormat = 0;

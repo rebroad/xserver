@@ -1,4 +1,4 @@
-			CURSOR.NOTES
+            CURSOR.NOTES
 
   This file describes how to add hardware cursor support to a chipset
 driver.  Though the cursor support itself is in the ramdac module,

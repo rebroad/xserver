@@ -168,13 +168,13 @@ miInitializeColormap(ColormapPtr pmap)
 #define AddElement(mask) { \
     pixel = red | green | blue; \
     for (i = 0; i < nresult; i++) \
-  	if (outdefs[i].pixel == pixel) \
-    	    break; \
+    if (outdefs[i].pixel == pixel) \
+            break; \
     if (i == nresult) \
     { \
-   	nresult++; \
-	outdefs[i].pixel = pixel; \
-	outdefs[i].flags = 0; \
+    nresult++; \
+    outdefs[i].pixel = pixel; \
+    outdefs[i].flags = 0; \
     } \
     outdefs[i].flags |= (mask); \
     outdefs[i].red = pmap->red[red >> pVisual->offsetRed].co.local.red; \

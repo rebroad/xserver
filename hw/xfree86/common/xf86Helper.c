@@ -352,7 +352,7 @@ xf86AddPixFormat(ScrnInfoPtr pScrn, int depth, int bpp, int pad)
 
 /* Can the screen handle 32 bpp pixmaps */
 #define DO_PIX32(f) ((f & Support32bppFb) || \
-		     ((f & Support24bppFb) && (f & SupportConvert32to24)))
+             ((f & Support24bppFb) && (f & SupportConvert32to24)))
 
 #ifndef GLOBAL_DEFAULT_DEPTH
 #define GLOBAL_DEFAULT_DEPTH 24
@@ -782,10 +782,10 @@ xf86SetDefaultVisual(ScrnInfoPtr scrp, int visual)
 }
 
 #define TEST_GAMMA(g) \
-	(g).red > GAMMA_ZERO || (g).green > GAMMA_ZERO || (g).blue > GAMMA_ZERO
+    (g).red > GAMMA_ZERO || (g).green > GAMMA_ZERO || (g).blue > GAMMA_ZERO
 
 #define SET_GAMMA(g) \
-	(g) > GAMMA_ZERO ? (g) : 1.0
+    (g) > GAMMA_ZERO ? (g) : 1.0
 
 Bool
 xf86SetGamma(ScrnInfoPtr scrp, Gamma gamma)

@@ -65,7 +65,7 @@ SOFTWARE.
  * for 2D char sets
  */
 #define N2dChars(pfont)	(N1dChars(pfont) * \
-			 (FONTLASTROW(pfont) - FONTFIRSTROW(pfont) + 1))
+             (FONTLASTROW(pfont) - FONTFIRSTROW(pfont) + 1))
 
 #ifndef GLYPHPADBYTES
 #define GLYPHPADBYTES -1

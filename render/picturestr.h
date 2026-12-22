@@ -362,16 +362,16 @@ extern RESTYPE GlyphSetType;
 
 #define VERIFY_PICTURE(pPicture, pid, client, mode) {\
     int tmprc = dixLookupResourceByType((void *)&(pPicture), pid,\
-	                                PictureType, client, mode);\
+                                    PictureType, client, mode);\
     if (tmprc != Success)\
-	return tmprc;\
+    return tmprc;\
 }
 
 #define VERIFY_ALPHA(pPicture, pid, client, mode) {\
     if (pid == None) \
-	pPicture = 0; \
+    pPicture = 0; \
     else { \
-	VERIFY_PICTURE(pPicture, pid, client, mode); \
+    VERIFY_PICTURE(pPicture, pid, client, mode); \
     } \
 } \
 

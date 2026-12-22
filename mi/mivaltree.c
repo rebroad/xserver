@@ -174,8 +174,8 @@ miShapedWindowIn(RegionPtr universe, RegionPtr bounding,
 #endif
 
 #define HasParentRelativeBorder(w) (!(w)->borderIsPixel && \
-				    HasBorder(w) && \
-				    (w)->backgroundState == ParentRelative)
+                    HasBorder(w) && \
+                    (w)->backgroundState == ParentRelative)
 
 /*
  *-----------------------------------------------------------------------

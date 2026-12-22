@@ -119,7 +119,7 @@ getDrawableDamageRef(DrawablePtr pDrawable)
 
 #define winDamageRef(pWindow) \
     DamagePtr	*pPrev = (DamagePtr *) \
-	dixLookupPrivateAddr(&(pWindow)->devPrivates, damageWinPrivateKey)
+    dixLookupPrivateAddr(&(pWindow)->devPrivates, damageWinPrivateKey)
 
 #if DAMAGE_DEBUG_ENABLE
 static void
@@ -459,8 +459,8 @@ damageDestroyClip(GCPtr pGC)
     (((box.x2 - box.x1) > 0) && ((box.y2 - box.y1) > 0))
 
 #define checkGCDamage(d,g)	(getDrawableDamage(d) && \
-				 (!g->pCompositeClip ||\
-				  RegionNotEmpty(g->pCompositeClip)))
+                 (!g->pCompositeClip ||\
+                  RegionNotEmpty(g->pCompositeClip)))
 
 #define TRIM_PICTURE_BOX(box, pDst) { \
     BoxPtr extents = &pDst->pCompositeClip->extents;\
@@ -471,7 +471,7 @@ damageDestroyClip(GCPtr pGC)
     }
 
 #define checkPictureDamage(p)	(getDrawableDamage(p->pDrawable) && \
-				 RegionNotEmpty(p->pCompositeClip))
+                 RegionNotEmpty(p->pCompositeClip))
 
 static void
 damageComposite(CARD8 op,

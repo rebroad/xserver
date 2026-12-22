@@ -88,11 +88,11 @@ static void miOverlaySetShape(WindowPtr, int);
 static void miOverlayChangeBorderWidth(WindowPtr, unsigned int);
 
 #define MIOVERLAY_GET_SCREEN_PRIVATE(pScreen) ((miOverlayScreenPtr) \
-	dixLookupPrivate(&(pScreen)->devPrivates, miOverlayScreenKey))
+    dixLookupPrivate(&(pScreen)->devPrivates, miOverlayScreenKey))
 #define MIOVERLAY_GET_WINDOW_PRIVATE(pWin) ((miOverlayWindowPtr) \
-	dixLookupPrivate(&(pWin)->devPrivates, miOverlayWindowKey))
+    dixLookupPrivate(&(pWin)->devPrivates, miOverlayWindowKey))
 #define MIOVERLAY_GET_WINDOW_TREE(pWin) \
-	(MIOVERLAY_GET_WINDOW_PRIVATE(pWin)->tree)
+    (MIOVERLAY_GET_WINDOW_PRIVATE(pWin)->tree)
 
 #define IN_UNDERLAY(w) MIOVERLAY_GET_WINDOW_TREE(w)
 #define IN_OVERLAY(w) !MIOVERLAY_GET_WINDOW_TREE(w)

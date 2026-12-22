@@ -1,0 +1,60 @@
+From: Peter Hutterer <peter.hutterer@who-t.net>
+Date: Sun, 31 May 2026 19:37:02 +1000
+Subject: glx: free old context tag before allocating new one in
+ CommonMakeCurrent
+Origin: https://gitlab.freedesktop.org/xorg/xserver/-/commit/d6d96084f305a142eb3db7f720d7edd21e4c98b4
+Bug-Debian: https://bugs.debian.org/1141703
+Bug-Debian-Security: https://security-tracker.debian.org/tracker/CVE-2026-56000
+
+oldTag in CommonMakeCurrent() is a pointer to cl->contextTags[...].
+CommonMakeCurrent() may realloc(cl->contextTags) and thus move the
+memory, leaving oldTag as dangling pointer.
+
+If we then GlxFreeContextTag(oldTag) we end up writing into freed
+memory.
+
+Fix this by freeing oldTag before CommonMakeNewCurrent().
+
+This vulnerability was discovered by:
+Anonymous working with Trend Micro Zero Day Initiative
+
+CVE-2026-56000/ZDI-CAN-30561
+
+Fixes: 4781f2a5a8c2 ("GLX: Free the tag of the old context later")
+Assisted-by: Claude:claude-opus-4-6
+(cherry picked from commit 2779affbdb4354e894f490e56f962527d6125043)
+
+Part-of: <https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/2252>
+---
+ glx/vndcmds.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/glx/vndcmds.c b/glx/vndcmds.c
+index d1e088973680..442c8e280910 100644
+--- a/glx/vndcmds.c
++++ b/glx/vndcmds.c
+@@ -256,6 +256,11 @@ static int CommonMakeCurrent(ClientPtr client,
+             if (ret != Success) {
+                 return ret;
+             }
++            // Free the old tag before calling CommonMakeNewCurrent(),
++            // which may call GlxAllocContextTag() and realloc the
++            // contextTags array, invalidating the oldTag pointer.
++            GlxFreeContextTag(oldTag);
++            oldTag = NULL;
+         }
+
+         if (newVendor != NULL) {
+@@ -266,9 +271,6 @@ static int CommonMakeCurrent(ClientPtr client,
+         } else {
+             reply.contextTag = 0;
+         }
+-
+-        GlxFreeContextTag(oldTag);
+-        oldTag = NULL;
+     }
+
+     reply.contextTag = GlxCheckSwap(client, reply.contextTag);
+--
+2.55.0
+

@@ -104,10 +104,10 @@ busfault_sigaction(int sig, siginfo_t *info, void *param)
     /* Locate the faulting address in our list of shared segments
      */
     xorg_list_for_each_entry(iter, &busfaults, list) {
-	if ((char *) iter->addr <= (char *) fault && (char *) fault < (char *) iter->addr + iter->size) {
-	    busfault = iter;
-	    break;
-	}
+    if ((char *) iter->addr <= (char *) fault && (char *) fault < (char *) iter->addr + iter->size) {
+        busfault = iter;
+        break;
+    }
     }
     if (!busfault)
         goto panic;

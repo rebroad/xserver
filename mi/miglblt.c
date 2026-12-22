@@ -74,10 +74,10 @@ with the sample server.
     allocate a bitmap big enough to hold the largest glyph in the font
     validate the scratch gc with the bitmap
     for each glyph
-	carefully put the bits of the glyph in a buffer,
-	    padded to the server pixmap scanline padding rules
-	fake a call to PutImage from the buffer into the bitmap
-	use the bitmap in a call to PushPixels
+    carefully put the bits of the glyph in a buffer,
+        padded to the server pixmap scanline padding rules
+    fake a call to PutImage from the buffer into the bitmap
+    use the bitmap in a call to PushPixels
 */
 
 void

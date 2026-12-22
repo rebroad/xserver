@@ -1770,7 +1770,7 @@ ProcRenderSetPictureFilter(ClientPtr client)
     params = (xFixed *) (name + pad_to_int32(stuff->nbytes));
     nparams = ((xFixed *) stuff + client->req_len) - params;
     if (nparams < 0)
-	return BadLength;
+    return BadLength;
 
     result = SetPictureFilter(pPicture, name, stuff->nbytes, params, nparams);
     return result;
@@ -2585,14 +2585,14 @@ SProcRenderDispatch(ClientPtr client)
     int rc = dixLookupResourceByType((void **)&(pPicture), pid,\
                                      XRT_PICTURE, client, mode);\
     if (rc != Success)\
-	return rc;\
+    return rc;\
 }
 
 #define VERIFY_XIN_ALPHA(pPicture, pid, client, mode) {\
     if (pid == None) \
-	pPicture = 0; \
+    pPicture = 0; \
     else { \
-	VERIFY_XIN_PICTURE(pPicture, pid, client, mode); \
+    VERIFY_XIN_PICTURE(pPicture, pid, client, mode); \
     } \
 } \
 

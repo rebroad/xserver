@@ -279,17 +279,17 @@ cursor_bounds(RRCrtcPtr crtc, int *left, int *right, int *top, int *bottom)
     BoxRec bounds;
 
     if (crtc->mode == NULL)
-	return FALSE;
+    return FALSE;
 
     memset(&bounds, 0, sizeof(bounds));
     if (pScrPriv->rrGetPanning)
-	pScrPriv->rrGetPanning(crtc->pScreen, crtc, NULL, &bounds, NULL);
+    pScrPriv->rrGetPanning(crtc->pScreen, crtc, NULL, &bounds, NULL);
 
     if (bounds.y2 <= bounds.y1 || bounds.x2 <= bounds.x1) {
-	bounds.x1 = 0;
-	bounds.y1 = 0;
-	bounds.x2 = crtc->mode->mode.width;
-	bounds.y2 = crtc->mode->mode.height;
+    bounds.x1 = 0;
+    bounds.y1 = 0;
+    bounds.x2 = crtc->mode->mode.width;
+    bounds.y2 = crtc->mode->mode.height;
     }
 
     pixman_f_transform_bounds(&crtc->f_transform, &bounds);
@@ -312,9 +312,9 @@ crtcs_adjacent(const RRCrtcPtr a, const RRCrtcPtr b)
     int cl, cr, ct, cb;         /* the overlap, if any */
 
     if (!cursor_bounds(a, &al, &ar, &at, &ab))
-	    return FALSE;
+        return FALSE;
     if (!cursor_bounds(b, &bl, &br, &bt, &bb))
-	    return FALSE;
+        return FALSE;
 
     cl = max(al, bl);
     cr = min(ar, br);
@@ -1881,7 +1881,7 @@ check_all_screen_crtcs(ScreenPtr pScreen, int *x, int *y)
         int left, right, top, bottom;
 
         if (!cursor_bounds(crtc, &left, &right, &top, &bottom))
-	    continue;
+        continue;
 
         if ((*x >= left) && (*x < right) && (*y >= top) && (*y < bottom))
             return TRUE;
@@ -1902,7 +1902,7 @@ constrain_all_screen_crtcs(DeviceIntPtr pDev, ScreenPtr pScreen, int *x, int *y)
         int left, right, top, bottom;
 
         if (!cursor_bounds(crtc, &left, &right, &top, &bottom))
-	    continue;
+        continue;
 
         miPointerGetPosition(pDev, &nx, &ny);
 
@@ -2071,6 +2071,6 @@ RRHasScanoutPixmap(ScreenPtr pScreen)
         if (crtc->scanout_pixmap)
             return TRUE;
     }
-    
+
     return FALSE;
 }

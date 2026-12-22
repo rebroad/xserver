@@ -1159,7 +1159,7 @@ DGAHandleEvent(int screen_num, InternalEvent *ev, DeviceIntPtr device)
 
     /* no DGA */
     if (!DGAScreenKeyRegistered || noXFree86DGAExtension)
-	return;
+    return;
     pScreenPriv = DGA_GET_SCREEN_PRIV(pScreen);
 
     /* DGA not initialized on this screen */

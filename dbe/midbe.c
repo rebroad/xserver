@@ -621,8 +621,8 @@ miDbePositionWindow(WindowPtr pWin, int x, int y)
         /* Copy the contents of the old front pixmap to the new one. */
         if (pWin->bitGravity != ForgetGravity) {
             (*pGC->ops->CopyArea) ((DrawablePtr) pDbeWindowPriv->pFrontBuffer,
-				   (DrawablePtr) pFrontBuffer, pGC,
-				   sourcex, sourcey, savewidth, saveheight,
+                   (DrawablePtr) pFrontBuffer, pGC,
+                   sourcex, sourcey, savewidth, saveheight,
                                    destx, desty);
         }
 
@@ -634,7 +634,7 @@ miDbePositionWindow(WindowPtr pWin, int x, int y)
         /* Copy the contents of the old back pixmap to the new one. */
         if (pWin->bitGravity != ForgetGravity) {
             (*pGC->ops->CopyArea) ((DrawablePtr) pDbeWindowPriv->pBackBuffer,
-				   (DrawablePtr) pBackBuffer, pGC,
+                   (DrawablePtr) pBackBuffer, pGC,
                                    sourcex, sourcey, savewidth, saveheight,
                                    destx, desty);
         }

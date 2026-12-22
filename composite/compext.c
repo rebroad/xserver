@@ -128,13 +128,13 @@ ProcCompositeQueryVersion(ClientPtr client)
 
 #define VERIFY_WINDOW(pWindow, wid, client, mode)			\
     do {								\
-	int err;							\
-	err = dixLookupResourceByType((void **) &pWindow, wid,	\
-				      RT_WINDOW, client, mode);		\
-	if (err != Success) {						\
-	    client->errorValue = wid;					\
-	    return err;							\
-	}								\
+    int err;							\
+    err = dixLookupResourceByType((void **) &pWindow, wid,	\
+                      RT_WINDOW, client, mode);		\
+    if (err != Success) {						\
+        client->errorValue = wid;					\
+        return err;							\
+    }								\
     } while (0)
 
 static int

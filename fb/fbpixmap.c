@@ -105,9 +105,9 @@ if (((rx1) < (rx2)) && ((ry1) < (ry2)) &&			\
 {								\
     if ((reg)->data->numRects == (reg)->data->size)		\
     {								\
-	RegionRectAlloc(reg, 1);					\
-	fr = RegionBoxptr(reg);				\
-	r = fr + (reg)->data->numRects;				\
+    RegionRectAlloc(reg, 1);					\
+    fr = RegionBoxptr(reg);				\
+    r = fr + (reg)->data->numRects;				\
     }								\
     r->x1 = (rx1);						\
     r->y1 = (ry1);						\
@@ -115,9 +115,9 @@ if (((rx1) < (rx2)) && ((ry1) < (ry2)) &&			\
     r->y2 = (ry2);						\
     (reg)->data->numRects++;					\
     if(r->x1 < (reg)->extents.x1)				\
-	(reg)->extents.x1 = r->x1;				\
+    (reg)->extents.x1 = r->x1;				\
     if(r->x2 > (reg)->extents.x2)				\
-	(reg)->extents.x2 = r->x2;				\
+    (reg)->extents.x2 = r->x2;				\
     r++;							\
 }
 

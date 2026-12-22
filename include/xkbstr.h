@@ -131,7 +131,7 @@ typedef struct _XkbModAction {
 
 #define	XkbModActionVMods(a) ((short) (((a)->vmods1 << 8) | (a)->vmods2))
 #define	XkbSetModActionVMods(a,v) \
-	((a)->vmods1 = (((v) >> 8) & 0xff), \
+    ((a)->vmods1 = (((v) >> 8) & 0xff), \
          (a)->vmods2 = (v) & 0xff)
 
 typedef struct _XkbGroupAction {
@@ -212,8 +212,8 @@ typedef struct _XkbCtrlsAction {
                                  (a)->ctrls1 = ((c) >> 8) & 0xff, \
                                  (a)->ctrls0 = (c) & 0xff)
 #define	XkbActionCtrls(a) ((((unsigned int)(a)->ctrls3)<<24)|\
-			   (((unsigned int)(a)->ctrls2)<<16)|\
-			   (((unsigned int)(a)->ctrls1)<<8)|\
+               (((unsigned int)(a)->ctrls2)<<16)|\
+               (((unsigned int)(a)->ctrls1)<<8)|\
                            ((unsigned int) (a)->ctrls0))
 
 typedef struct _XkbMessageAction {
@@ -235,14 +235,14 @@ typedef struct _XkbRedirectKeyAction {
 } XkbRedirectKeyAction;
 
 #define	XkbSARedirectVMods(a)		((((unsigned int)(a)->vmods1)<<8)|\
-					((unsigned int)(a)->vmods0))
+                    ((unsigned int)(a)->vmods0))
 /* FIXME: This is blatantly not setting vmods.   Yeesh. */
 #define	XkbSARedirectSetVMods(a,m)	(((a)->vmods_mask1=(((m)>>8)&0xff)),\
-					 ((a)->vmods_mask0=((m)&0xff)))
+                     ((a)->vmods_mask0=((m)&0xff)))
 #define	XkbSARedirectVModsMask(a)	((((unsigned int)(a)->vmods_mask1)<<8)|\
-					((unsigned int)(a)->vmods_mask0))
+                    ((unsigned int)(a)->vmods_mask0))
 #define	XkbSARedirectSetVModsMask(a,m)	(((a)->vmods_mask1=(((m)>>8)&0xff)),\
-					 ((a)->vmods_mask0=((m)&0xff)))
+                     ((a)->vmods_mask0=((m)&0xff)))
 
 typedef struct _XkbDeviceBtnAction {
     unsigned char type;
@@ -396,8 +396,8 @@ typedef struct _XkbIndicatorMapRec {
 } XkbIndicatorMapRec, *XkbIndicatorMapPtr;
 
 #define	XkbIM_IsAuto(i)	(!((i)->flags & XkbIM_NoAutomatic) && \
-			    (((i)->which_groups&&(i)->groups)||\
-			     ((i)->which_mods&&(i)->mods.mask)||\
+                (((i)->which_groups&&(i)->groups)||\
+                 ((i)->which_mods&&(i)->mods.mask)||\
                           (i)->ctrls))
 #define	XkbIM_InUse(i)	((i)->flags || (i)->which_groups || (i)->which_mods || \
                          (i)->ctrls)
@@ -482,7 +482,7 @@ typedef struct _XkbDesc {
                                 XkbKeyNumSyms((d), (k)) : 1)
 #define	XkbKeyActionsPtr(d, k) (XkbSMKeyActionsPtr((d)->server, (k)))
 #define	XkbKeycodeInRange(d, k) ((k) >= (d)->min_key_code && \
-				 (k) <= (d)->max_key_code)
+                 (k) <= (d)->max_key_code)
 #define	XkbNumKeys(d)		((d)->max_key_code-(d)->min_key_code+1)
 
         /*

@@ -702,7 +702,7 @@ xf86RandR12ScreenSetSize(ScreenPtr pScreen,
     for (c = 0; c < config->num_crtc; c++) {
         xf86CrtcPtr crtc = config->crtc[c];
 
-	if (PANNING_ENABLED (crtc)) {
+    if (PANNING_ENABLED (crtc)) {
             if (crtc->panningTotalArea.x2 > crtc->panningTrackingArea.x1)
                 crtc->panningTotalArea.x2 += width - pScreen->width;
             if (crtc->panningTotalArea.y2 > crtc->panningTrackingArea.y1)
@@ -979,19 +979,19 @@ xf86RandR12GetOriginalVirtualSize(ScrnInfoPtr pScrn, int *x, int *y)
 #if RANDR_12_INTERFACE
 
 #define FLAG_BITS (RR_HSyncPositive | \
-		   RR_HSyncNegative | \
-		   RR_VSyncPositive | \
-		   RR_VSyncNegative | \
-		   RR_Interlace | \
-		   RR_DoubleScan | \
-		   RR_CSync | \
-		   RR_CSyncPositive | \
-		   RR_CSyncNegative | \
-		   RR_HSkewPresent | \
-		   RR_BCast | \
-		   RR_PixelMultiplex | \
-		   RR_DoubleClock | \
-		   RR_ClockDivideBy2)
+           RR_HSyncNegative | \
+           RR_VSyncPositive | \
+           RR_VSyncNegative | \
+           RR_Interlace | \
+           RR_DoubleScan | \
+           RR_CSync | \
+           RR_CSyncPositive | \
+           RR_CSyncNegative | \
+           RR_HSkewPresent | \
+           RR_BCast | \
+           RR_PixelMultiplex | \
+           RR_DoubleClock | \
+           RR_ClockDivideBy2)
 
 static Bool
 xf86RandRModeMatches(RRModePtr randr_mode, DisplayModePtr mode)
@@ -1672,9 +1672,9 @@ xf86RandR12SetInfo12(ScreenPtr pScreen)
             RROutputSetConnection(output->randr_output, RR_Connected);
             break;
         case XF86OutputStatusDisconnected:
-	    if (xf86OutputForceEnabled(output))
+        if (xf86OutputForceEnabled(output))
                 RROutputSetConnection(output->randr_output, RR_Connected);
-	    else
+        else
                 RROutputSetConnection(output->randr_output, RR_Disconnected);
             break;
         case XF86OutputStatusUnknown:

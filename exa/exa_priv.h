@@ -62,8 +62,8 @@
 #if DEBUG_TRACE_FALL
 #define EXA_FALLBACK(x)     					\
 do {								\
-	ErrorF("EXA fallback at %s: ", __FUNCTION__);		\
-	ErrorF x;						\
+    ErrorF("EXA fallback at %s: ", __FUNCTION__);		\
+    ErrorF x;						\
 } while (0)
 
 char
@@ -269,7 +269,7 @@ extern DevPrivateKeyRec exaScreenPrivateKeyRec;
 
 /** Align an offset to an arbitrary alignment */
 #define EXA_ALIGN(offset, align) (((offset) + (align) - 1) - \
-	(((offset) + (align) - 1) % (align)))
+    (((offset) + (align) - 1) % (align)))
 /** Align an offset to a power-of-two alignment */
 #define EXA_ALIGN2(offset, align) (((offset) + (align) - 1) & ~((align) - 1))
 

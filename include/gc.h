@@ -77,7 +77,7 @@ SOFTWARE.
 #define MAX_SERIAL_NUM     (1L<<28)
 
 #define NEXT_SERIAL_NUMBER ((++globalSerialNumber) > MAX_SERIAL_NUM ? \
-	    (globalSerialNumber  = 1): globalSerialNumber)
+        (globalSerialNumber  = 1): globalSerialNumber)
 
 typedef struct _GCInterest *GCInterestPtr;
 typedef struct _GC *GCPtr;

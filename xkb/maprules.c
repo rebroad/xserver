@@ -102,8 +102,8 @@ InputLineAddChar(InputLine * line, int ch)
 }
 
 #define	ADD_CHAR(l,c)	((l)->num_line<(l)->sz_line?\
-				(int)((l)->line[(l)->num_line++]= (c)):\
-				InputLineAddChar(l,c))
+                (int)((l)->line[(l)->num_line++]= (c)):\
+                InputLineAddChar(l,c))
 
 static Bool
 GetInputLine(FILE * file, InputLine * line, Bool checkbang)

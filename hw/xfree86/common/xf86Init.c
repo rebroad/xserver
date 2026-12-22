@@ -437,9 +437,9 @@ InitOutput(ScreenInfo * pScreenInfo, int argc, char **argv)
         else
             xf86Info.dontVTSwitch = TRUE;
 
-	/* Enable full I/O access */
-	if (want_hw_access)
-	    xorgHWAccess = xf86EnableIO();
+    /* Enable full I/O access */
+    if (want_hw_access)
+        xorgHWAccess = xf86EnableIO();
 
         if (xf86BusConfig() == FALSE)
             return;
